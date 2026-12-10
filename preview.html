@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Why Choose Us | BEEWEB Consultancy and Service Providers</title>
+
+    <meta name="description" content="Discover the BEEWEB approach to professional support, consultancy and service coordination in Kenya.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #173f35;
+            --deep-green: #102f28;
+            --copper: #bd6847;
+            --copper-hover: #9f5034;
+            --ivory: #f5f0e6;
+            --paper: #fcfbf8;
+            --ink: #202a27;
+            --muted: #68736e;
+            --border: #e8e5dd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            background: var(--paper);
+            padding: 17px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--green);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            line-height: 1.2;
+        }
+
+        .brand-name small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 9px;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--copper);
+        }
+
+        .btn-brand {
+            background: var(--copper);
+            color: white;
+            padding: 12px 23px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid var(--copper);
+            transition: .3s;
+        }
+
+        .btn-brand:hover {
+            background: var(--copper-hover);
+            color: white;
+            border-color: var(--copper-hover);
+        }
+
+        .eyebrow {
+            color: var(--copper);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .page-hero {
+            background: var(--green);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            width: 440px;
+            height: 440px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -130px;
+            top: -180px;
+        }
+
+        .page-hero .eyebrow {
+            color: #e3a184;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.15;
+            max-width: 850px;
+            margin-bottom: 22px;
+        }
+
+        .page-hero p {
+            color: rgba(255,255,255,.78);
+            max-width: 650px;
+            font-size: 17px;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .section-text {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .intro-image {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .reasons-section {
+            background: var(--ivory);
+        }
+
+        .reason-card {
+            background: var(--paper);
+            padding: 32px;
+            height: 100%;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(16,47,40,.07);
+        }
+
+        .reason-number {
+            font-family: 'Playfair Display', serif;
+            color: var(--copper);
+            font-size: 30px;
+            margin-bottom: 17px;
+        }
+
+        .reason-card h3 {
+            color: var(--green);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .reason-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .difference-section {
+            background: var(--paper);
+        }
+
+        .difference-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .difference-item {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .difference-item:last-child {
+            border-bottom: none;
+        }
+
+        .difference-item h3 {
+            color: var(--green);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .difference-item p {
+            color: var(--muted);
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .promise-section {
+            background: var(--deep-green);
+            color: white;
+        }
+
+        .promise-section .section-title {
+            color: white;
+        }
+
+        .promise-section .section-text {
+            color: rgba(255,255,255,.75);
+        }
+
+        .promise-box {
+            border-top: 1px solid rgba(255,255,255,.25);
+            padding-top: 25px;
+            height: 100%;
+        }
+
+        .promise-box h3 {
+            color: #e3a184;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .promise-box p {
+            color: rgba(255,255,255,.72);
+            font-size: 14px;
+        }
+
+        .audience-section {
+            background: var(--ivory);
+        }
+
+        .audience-card {
+            background: var(--paper);
+            padding: 30px;
+            border-radius: 5px;
+            height: 100%;
+            border: 1px solid var(--border);
+        }
+
+        .audience-card h3 {
+            font-size: 19px;
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        .audience-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .cta-section {
+            background: var(--green);
+            color: white;
+            padding: 75px 0;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(29px, 4vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,.75);
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        footer {
+            background: #0c241f;
+            color: rgba(255,255,255,.7);
+            padding: 65px 0 25px;
+        }
+
+        footer h5 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #e3a184;
+        }
+
+        .footer-brand {
+            color: white;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 20px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: 20px;
+            margin-top: 45px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                padding: 15px 0;
+            }
+
+            .navbar-nav .nav-link {
+                margin: 5px 0;
+            }
+
+            .page-hero {
+                padding: 75px 0;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
+
+            .intro-image,
+            .difference-image {
+                height: 340px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+            <img src="images/logo.webp" alt="BEEWEB Logo">
+
+            <span class="brand-name">
+                BEEWEB
+                <small>CONSULTANCY & SERVICE PROVIDERS</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="services.html">Services</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="why-choose-us.html">Why Choose Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="insights.html">Insights</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-brand" href="contact.html">
+                        Request a Service
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="container">
+        <div class="eyebrow">Why BEEWEB</div>
+
+        <h1 class="serif">
+            Because the right support makes a difference.
+        </h1>
+
+        <p>
+            Finding the right assistance should not feel like another
+            challenge. We believe in a more personal, clear and
+            practical approach to professional support.
+        </p>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="eyebrow">The BEEWEB Approach</div>
+
+                <h2 class="section-title serif">
+                    More than a service. A relationship built on understanding.
+                </h2>
+
+                <p class="section-text">
+                    People and businesses need more than a list of
+                    services. They need someone who takes time to
+                    understand their situation, communicates clearly
+                    and helps them consider practical next steps.
+                </p>
+
+                <p class="section-text">
+                    At BEEWEB, our approach is centred on the client.
+                    We aim to make enquiries easier, conversations
+                    more meaningful and the process of seeking
+                    appropriate support less complicated.
+                </p>
+
+                <p class="section-text">
+                    We believe that good service starts with listening
+                    and continues through responsible communication.
+                </p>
+
+                <a href="about.html" class="btn btn-brand mt-3">
+                    Learn More About Us
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+                    alt="African professionals collaborating in a business environment"
+                    class="intro-image"
+                >
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- REASONS -->
+<section class="reasons-section section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="eyebrow">What Matters to Us</div>
+
+            <h2 class="section-title serif">
+                Reasons to consider working with BEEWEB.
+            </h2>
+
+            <p class="section-text mx-auto" style="max-width:700px;">
+                Our proposed service philosophy is built around
+                the things that matter in a professional relationship.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="reason-card">
+                    <div class="reason-number">01</div>
+                    <h3>A Personal Approach</h3>
+                    <p>
+                        We recognise that every enquiry comes from
+                        a person with a particular need. We aim to
+                        listen before suggesting a way forward.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="reason-card">
+                    <div class="reason-number">02</div>
+                    <h3>Clear Communication</h3>
+                    <p>
+                        We value straightforward conversations
+                        that help clients understand what is involved
+                        and what the possible next steps may be.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="reason-card">
+                    <div class="reason-number">03</div>
+                    <h3>Multiple Areas of Support</h3>
+                    <p>
+                        Our proposed service areas bring different
+                        forms of support together, giving clients
+                        a convenient starting point for their enquiries.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="reason-card">
+                    <div class="reason-number">04</div>
+                    <h3>Practical Thinking</h3>
+                    <p>
+                        We focus on understanding the situation
+                        and identifying realistic, appropriate
+                        options rather than making empty promises.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="reason-card">
+                    <div class="reason-number">05</div>
+                    <h3>Respect and Integrity</h3>
+                    <p>
+                        We believe clients should be treated
+                        with courtesy, fairness and respect
+                        throughout their experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="reason-card">
+                    <div class="reason-number">06</div>
+                    <h3>A People-First Mindset</h3>
+                    <p>
+                        We believe the quality of a service
+                        experience is measured not only by the
+                        outcome, but also by how people are treated.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- DIFFERENCE -->
+<section class="difference-section section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <img
+                    src="https://point-forty.co.ke/images/hero-partnership.png"
+                    alt="African professionals discussing a business project"
+                    class="difference-image"
+                >
+            </div>
+
+            <div class="col-lg-6">
+                <div class="eyebrow">What You Can Expect</div>
+
+                <h2 class="section-title serif">
+                    A considered approach at every stage.
+                </h2>
+
+                <div class="difference-item">
+                    <h3>We take time to understand.</h3>
+                    <p>
+                        Your enquiry deserves attention. We aim to
+                        understand your needs before discussing
+                        possible support.
+                    </p>
+                </div>
+
+                <div class="difference-item">
+                    <h3>We explain the next steps.</h3>
+                    <p>
+                        We aim to make processes easier to understand
+                        through clear and practical communication.
+                    </p>
+                </div>
+
+                <div class="difference-item">
+                    <h3>We respect professional boundaries.</h3>
+                    <p>
+                        Where specialist or regulated services are
+                        required, we recognise the importance of
+                        appropriately qualified and authorised providers.
+                    </p>
+                </div>
+
+                <div class="difference-item">
+                    <h3>We value communication.</h3>
+                    <p>
+                        We believe that keeping clients informed
+                        is an important part of a good service experience.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- OUR PROMISE -->
+<section class="promise-section section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="eyebrow">Our Service Philosophy</div>
+
+            <h2 class="section-title serif">
+                The experience we want every client to have.
+            </h2>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="promise-box">
+                    <h3>Heard</h3>
+                    <p>
+                        Your concerns and questions are important.
+                        We aim to give every enquiry thoughtful attention.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="promise-box">
+                    <h3>Informed</h3>
+                    <p>
+                        We value clear explanations so that clients
+                        can make informed decisions about their next steps.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="promise-box">
+                    <h3>Respected</h3>
+                    <p>
+                        We aim to make every interaction professional,
+                        considerate and respectful.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- WHO WE SUPPORT -->
+<section class="audience-section section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="eyebrow">Who We Serve</div>
+
+            <h2 class="section-title serif">
+                Support for different needs and circumstances.
+            </h2>
+
+            <p class="section-text mx-auto" style="max-width:680px;">
+                Our proposed services are intended to address a range
+                of individual and organisational needs.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="audience-card">
+                    <h3>Individuals</h3>
+                    <p>
+                        People seeking guidance, information
+                        or assistance with personal service needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="audience-card">
+                    <h3>Families</h3>
+                    <p>
+                        Families looking for appropriate guidance
+                        and support when navigating different situations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="audience-card">
+                    <h3>Entrepreneurs</h3>
+                    <p>
+                        Business owners seeking practical administrative
+                        and consultancy support.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="audience-card">
+                    <h3>Organisations</h3>
+                    <p>
+                        Organisations looking for service coordination
+                        and selected business support.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section text-center">
+    <div class="container">
+
+        <div class="eyebrow">Your Next Step</div>
+
+        <h2 class="serif">
+            Let's start with a conversation.
+        </h2>
+
+        <p>
+            Tell us what you are looking for. We will take time
+            to understand your enquiry and discuss the appropriate
+            way forward.
+        </p>
+
+        <a href="contact.html" class="btn btn-brand">
+            Contact BEEWEB
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-4">
+                <div class="footer-brand mb-3">BEEWEB</div>
+
+                <p>
+                    Consultancy and Service Providers.
+                    Practical support, delivered with care and clarity.
+                </p>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <h5>Quick Links</h5>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="insights.html">Insights</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <h5>Our Services</h5>
+                <a href="services.html">Insurance Guidance</a>
+                <a href="services.html">Accident Compensation</a>
+                <a href="services.html">Mediation Support</a>
+                <a href="services.html">Legal Process Support</a>
+                <a href="services.html">Business Consultancy</a>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <h5>Get in Touch</h5>
+                <p class="mb-2">Kenya</p>
+                <a href="contact.html">Send an Enquiry</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span>© <span id="year"></span> BEEWEB Consultancy and Service Providers.</span>
+            <span>All rights reserved.</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
