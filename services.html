@@ -7,27 +7,36 @@
 
     <title>Our Services | BEEWEB Consultancy and Service Providers</title>
 
-    <meta name="description" content="Explore BEEWEB's proposed insurance guidance, accident compensation support, mediation, legal process and business consultancy services in Kenya.">
+    <meta name="description" content="Explore BEEWEB's insurance guidance, accident compensation support, mediation, legal process support and business consultancy services in Kenya.">
 
+    <meta name="theme-color" content="#173f35">
+
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --green: #173f35;
-            --deep-green: #102f28;
+            --deep: #102f28;
             --copper: #bd6847;
-            --copper-hover: #9f5034;
+            --copper-dark: #9f5034;
             --ivory: #f5f0e6;
             --paper: #fcfbf8;
             --ink: #202a27;
             --muted: #68736e;
-            --border: #e8e5dd;
+            --line: #e4e7e1;
         }
 
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
         }
 
         body {
@@ -35,6 +44,7 @@
             color: var(--ink);
             background: var(--paper);
             line-height: 1.7;
+            overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5 {
@@ -46,10 +56,23 @@
             font-family: 'Playfair Display', serif;
         }
 
+        /* =========================
+           NAVIGATION
+        ========================= */
+
         .navbar {
-            background: var(--paper);
-            padding: 17px 0;
-            border-bottom: 1px solid var(--border);
+            background: rgba(252, 251, 248, .97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            transition: box-shadow .3s ease, padding .3s ease;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 8px 28px rgba(16, 47, 40, .10);
+            padding: 9px 0;
         }
 
         .navbar-brand {
@@ -59,12 +82,19 @@
             color: var(--green);
             font-weight: 800;
             letter-spacing: 1px;
+            text-decoration: none;
+            margin-right: 25px;
+        }
+
+        .navbar-brand:hover {
+            color: var(--green);
         }
 
         .navbar-brand img {
-            width: 54px;
-            height: 54px;
+            width: 53px;
+            height: 53px;
             object-fit: contain;
+            border-radius: 50%;
         }
 
         .brand-name {
@@ -75,52 +105,103 @@
 
         .brand-name small {
             display: block;
+            color: var(--muted);
             font-size: 9px;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.3px;
             font-weight: 600;
-            margin-top: 4px;
+            margin-top: 5px;
+        }
+
+        .navbar-nav {
+            gap: 3px;
         }
 
         .navbar-nav .nav-link {
+            position: relative;
             color: var(--ink);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
-            margin: 0 9px;
+            padding: 10px 11px !important;
+            margin: 0 2px;
+            transition: color .25s ease;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 11px;
+            right: 11px;
+            bottom: 3px;
+            height: 2px;
+            background: var(--copper);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease;
         }
 
         .navbar-nav .nav-link:hover,
         .navbar-nav .nav-link.active {
-            color: var(--copper);
+            color: var(--copper-dark);
         }
 
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--line);
+            padding: 8px 11px;
+            border-radius: 8px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(189, 104, 71, .15);
+        }
+
+        /* BUTTONS */
+
         .btn-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: var(--copper);
             color: white;
             padding: 12px 23px;
-            border-radius: 4px;
-            font-weight: 600;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
             border: 1px solid var(--copper);
-            transition: .3s;
+            text-decoration: none;
+            transition: all .3s ease;
         }
 
         .btn-brand:hover {
-            background: var(--copper-hover);
+            background: var(--copper-dark);
             color: white;
-            border-color: var(--copper-hover);
+            border-color: var(--copper-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(189, 104, 71, .22);
         }
 
         .btn-outline-brand {
             border: 1px solid var(--green);
             color: var(--green);
             padding: 11px 22px;
-            border-radius: 4px;
+            border-radius: 50px;
             font-weight: 600;
+            text-decoration: none;
+            transition: .3s ease;
         }
 
         .btn-outline-brand:hover {
             background: var(--green);
             color: white;
         }
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
 
         .eyebrow {
             color: var(--copper);
@@ -131,15 +212,37 @@
             margin-bottom: 15px;
         }
 
-        .page-hero {
-            background: var(--green);
-            color: white;
+        .section-padding {
             padding: 95px 0;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .section-text {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* =========================
+           PAGE HERO
+        ========================= */
+
+        .page-hero {
+            background:
+                radial-gradient(circle at 90% 10%, rgba(189, 104, 71, .16), transparent 30%),
+                linear-gradient(120deg, var(--green), var(--deep));
+            color: white;
+            padding: 105px 0;
             position: relative;
             overflow: hidden;
         }
 
-        .page-hero::after {
+        .page-hero::before {
             content: "";
             position: absolute;
             width: 430px;
@@ -148,6 +251,22 @@
             border-radius: 50%;
             right: -120px;
             top: -170px;
+        }
+
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            right: 90px;
+            bottom: -190px;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
         }
 
         .page-hero .eyebrow {
@@ -167,28 +286,21 @@
             font-size: 17px;
         }
 
-        .section-padding {
-            padding: 90px 0;
-        }
-
-        .section-title {
-            font-size: clamp(30px, 4vw, 43px);
-            line-height: 1.2;
-            color: var(--green);
-            margin-bottom: 20px;
-        }
-
-        .section-text {
-            color: var(--muted);
-            font-size: 16px;
-        }
+        /* =========================
+           INTRODUCTION
+        ========================= */
 
         .intro-image {
             width: 100%;
             height: 440px;
             object-fit: cover;
-            border-radius: 5px;
+            border-radius: 12px;
+            box-shadow: 0 18px 40px rgba(16,47,40,.12);
         }
+
+        /* =========================
+           SERVICE CARDS
+        ========================= */
 
         .service-section {
             background: var(--ivory);
@@ -196,26 +308,45 @@
 
         .service-card {
             background: var(--paper);
-            border: 1px solid var(--border);
-            border-radius: 5px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
             overflow: hidden;
             height: 100%;
-            transition: .3s;
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+            box-shadow: 0 5px 18px rgba(16,47,40,.035);
         }
 
         .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 35px rgba(16,47,40,.08);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 42px rgba(16,47,40,.13);
+            border-color: rgba(189,104,71,.35);
+        }
+
+        .service-image-wrap {
+            overflow: hidden;
+            height: 225px;
+            background: var(--green);
         }
 
         .service-card img {
             width: 100%;
-            height: 220px;
+            height: 225px;
             object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.05);
         }
 
         .service-card-content {
             padding: 28px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 225px);
         }
 
         .service-number {
@@ -227,7 +358,7 @@
 
         .service-card h3 {
             color: var(--green);
-            font-size: 21px;
+            font-size: 20px;
             margin-bottom: 13px;
         }
 
@@ -241,11 +372,20 @@
             text-decoration: none;
             font-weight: 700;
             font-size: 14px;
+            display: inline-block;
+            margin-top: auto;
+            padding-top: 12px;
+            transition: transform .25s ease, color .25s ease;
         }
 
         .service-card a:hover {
-            color: var(--copper-hover);
+            color: var(--copper-dark);
+            transform: translateX(5px);
         }
+
+        /* =========================
+           CLIENT SUPPORT
+        ========================= */
 
         .support-section {
             background: var(--paper);
@@ -255,7 +395,8 @@
             width: 100%;
             height: 450px;
             object-fit: cover;
-            border-radius: 5px;
+            border-radius: 12px;
+            box-shadow: 0 18px 40px rgba(16,47,40,.12);
         }
 
         .support-list {
@@ -266,8 +407,9 @@
 
         .support-list li {
             padding: 13px 0;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--line);
             color: var(--muted);
+            font-size: 15px;
         }
 
         .support-list li::before {
@@ -277,8 +419,12 @@
             margin-right: 12px;
         }
 
+        /* =========================
+           PROCESS CARDS
+        ========================= */
+
         .process-section {
-            background: var(--deep-green);
+            background: var(--deep);
             color: white;
         }
 
@@ -292,8 +438,15 @@
 
         .process-card {
             border-top: 1px solid rgba(255,255,255,.25);
-            padding-top: 25px;
+            padding: 25px 18px 20px;
             height: 100%;
+            border-radius: 8px;
+            transition: background .3s ease, transform .3s ease;
+        }
+
+        .process-card:hover {
+            background: rgba(255,255,255,.07);
+            transform: translateY(-7px);
         }
 
         .process-card span {
@@ -312,11 +465,15 @@
             font-size: 14px;
         }
 
+        /* =========================
+           DISCLAIMER
+        ========================= */
+
         .disclaimer {
             background: var(--ivory);
             border-left: 4px solid var(--copper);
             padding: 25px 28px;
-            border-radius: 3px;
+            border-radius: 8px;
         }
 
         .disclaimer p {
@@ -325,10 +482,16 @@
             font-size: 14px;
         }
 
+        /* =========================
+           CALL TO ACTION
+        ========================= */
+
         .cta-section {
-            background: var(--green);
+            background:
+                radial-gradient(circle at 90% 20%, rgba(189,104,71,.16), transparent 30%),
+                var(--green);
             color: white;
-            padding: 75px 0;
+            padding: 85px 0;
         }
 
         .cta-section h2 {
@@ -341,6 +504,10 @@
             max-width: 650px;
             margin: 0 auto 25px;
         }
+
+        /* =========================
+           FOOTER
+        ========================= */
 
         footer {
             background: #0c241f;
@@ -360,6 +527,7 @@
             display: block;
             margin-bottom: 10px;
             font-size: 14px;
+            transition: color .25s ease;
         }
 
         footer a:hover {
@@ -380,27 +548,144 @@
             font-size: 13px;
         }
 
+        /* =========================
+           FLOATING WHATSAPP
+        ========================= */
+
+        .whatsapp-float {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 9999;
+            box-shadow: 0 8px 25px rgba(0,0,0,.20);
+            transition: all .3s ease;
+        }
+
+        .whatsapp-float:hover {
+            background: #1ebe5d;
+            color: white;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(37,211,102,.35);
+        }
+
+        .whatsapp-float svg {
+            width: 31px;
+            height: 31px;
+            fill: currentColor;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
         @media (max-width: 991px) {
+
+            .navbar-collapse {
+                background: var(--paper);
+                border-top: 1px solid var(--line);
+                margin-top: 12px;
+                padding: 12px 5px 8px;
+            }
+
             .navbar-nav {
-                padding: 15px 0;
+                align-items: stretch !important;
+                gap: 2px;
             }
 
             .navbar-nav .nav-link {
-                margin: 5px 0;
+                padding: 11px 12px !important;
+                margin: 0;
+            }
+
+            .navbar-nav .nav-link::after {
+                display: none;
+            }
+
+            .navbar-nav .nav-link.active {
+                background: var(--ivory);
+                border-radius: 7px;
+            }
+
+            .navbar-nav .btn-brand {
+                display: flex;
+                width: fit-content;
+                margin: 12px 0 5px;
             }
 
             .page-hero {
-                padding: 75px 0;
+                padding: 80px 0;
             }
 
             .section-padding {
-                padding: 65px 0;
+                padding: 70px 0;
             }
 
             .intro-image,
             .support-image {
-                height: 330px;
-                margin-bottom: 25px;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .navbar-brand img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
+
+            .brand-name small {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .page-hero {
+                padding: 70px 0;
+            }
+
+            .page-hero h1 {
+                font-size: 37px;
+            }
+
+            .section-padding {
+                padding: 60px 0;
+            }
+
+            .intro-image,
+            .support-image {
+                height: 280px;
+            }
+
+            .service-card-content {
+                padding: 23px;
+            }
+
+            .whatsapp-float {
+                width: 54px;
+                height: 54px;
+                right: 17px;
+                bottom: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
             }
         }
     </style>
@@ -408,8 +693,11 @@
 
 <body>
 
-<!-- NAVIGATION -->
-<nav class="navbar navbar-expand-lg sticky-top">
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
     <div class="container">
 
         <a class="navbar-brand" href="index.html">
@@ -421,12 +709,19 @@
             </span>
         </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
+
             <ul class="navbar-nav ms-auto align-items-lg-center">
 
                 <li class="nav-item">
@@ -438,7 +733,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="services.html">Services</a>
+                    <a class="nav-link active"
+                       aria-current="page"
+                       href="services.html">Services</a>
                 </li>
 
                 <li class="nav-item">
@@ -454,20 +751,25 @@
                 </li>
 
                 <li class="nav-item ms-lg-2">
-                    <a class="btn btn-brand" href="contact.html">
+                    <a class="btn-brand" href="request-service.html">
                         Request a Service
                     </a>
                 </li>
 
             </ul>
+
         </div>
     </div>
 </nav>
 
+<!-- =========================
+     PAGE HERO
+========================= -->
 
-<!-- PAGE HERO -->
 <section class="page-hero">
+
     <div class="container">
+
         <div class="eyebrow">What We Do</div>
 
         <h1 class="serif">
@@ -480,16 +782,27 @@
             We listen to your needs, understand your concerns and
             help you identify appropriate next steps.
         </p>
+
+        <a href="request-service.html" class="btn-brand mt-3">
+            Tell Us What You Need
+        </a>
+
     </div>
+
 </section>
 
+<!-- =========================
+     INTRODUCTION
+========================= -->
 
-<!-- INTRODUCTION -->
 <section class="section-padding">
+
     <div class="container">
+
         <div class="row align-items-center g-5">
 
             <div class="col-lg-6">
+
                 <div class="eyebrow">Our Services</div>
 
                 <h2 class="section-title serif">
@@ -503,10 +816,10 @@
                 </p>
 
                 <p class="section-text">
-                    BEEWEB brings together a range of proposed support
-                    services designed around practical needs. We aim
-                    to help clients understand their options and connect
-                    with appropriate support where necessary.
+                    BEEWEB brings together a range of support services
+                    designed around practical needs. We aim to help
+                    clients understand their options and connect with
+                    appropriate support where necessary.
                 </p>
 
                 <p class="section-text">
@@ -515,29 +828,40 @@
                     the most appropriate way forward.
                 </p>
 
-                <a href="contact.html" class="btn btn-brand mt-3">
+                <a href="request-service.html"
+                   class="btn-brand mt-3">
                     Discuss Your Needs
                 </a>
+
             </div>
 
             <div class="col-lg-6">
+
                 <img
                     src="https://point-forty.co.ke/images/hero-partnership.png"
-                    alt="African professionals discussing a business partnership in Nairobi"
+                    alt="Professionals discussing a business partnership"
                     class="intro-image"
+                    loading="lazy"
                 >
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
+<!-- =========================
+     MAIN SERVICES
+========================= -->
 
-<!-- MAIN SERVICES -->
-<section class="service-section section-padding">
+<section class="service-section section-padding" id="service-areas">
+
     <div class="container">
 
         <div class="text-center mb-5">
+
             <div class="eyebrow">Areas of Support</div>
 
             <h2 class="section-title serif">
@@ -545,23 +869,32 @@
             </h2>
 
             <p class="section-text mx-auto" style="max-width:700px;">
-                Explore the areas in which BEEWEB proposes to support
-                individuals, families and businesses.
+                Explore the areas in which BEEWEB supports individuals,
+                families and businesses.
             </p>
+
         </div>
 
         <div class="row g-4">
 
-            <!-- INSURANCE -->
-            <div class="col-md-6 col-lg-4">
+            <!-- SERVICE 01: INSURANCE -->
+
+            <div class="col-md-6 col-lg-4" id="insurance">
+
                 <div class="service-card">
 
-                    <img
-                        src="https://quicksort.ke/storage/blog/NGoFYObNwk01sCKjrJ2HQFzlZbQ2OWVlvTcZrKhL.jpg"
-                        alt="African professionals reviewing financial documents"
-                    >
+                    <div class="service-image-wrap">
+
+                        <img
+                            src="https://quicksort.ke/storage/blog/NGoFYObNwk01sCKjrJ2HQFzlZbQ2OWVlvTcZrKhL.jpg"
+                            alt="Professionals reviewing insurance and financial documents"
+                            loading="lazy"
+                        >
+
+                    </div>
 
                     <div class="service-card-content">
+
                         <div class="service-number">01</div>
 
                         <h3>Insurance Guidance</h3>
@@ -580,23 +913,34 @@
                             scope and applicable authorisations.
                         </p>
 
-                        <a href="contact.html">Enquire about this service →</a>
+                        <a href="request-service.html">
+                            Enquire about this service →
+                        </a>
+
                     </div>
 
                 </div>
+
             </div>
 
+            <!-- SERVICE 02: ACCIDENT COMPENSATION -->
 
-            <!-- ACCIDENT COMPENSATION -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4" id="accident-support">
+
                 <div class="service-card">
 
-                    <img
-                        src="https://ik.imagekit.io/g3nahgeeu/blog-images/1776175307597-image1_AaYpUUAos.jpg"
-                        alt="African professionals working together in an office"
-                    >
+                    <div class="service-image-wrap">
+
+                        <img
+                            src="https://ik.imagekit.io/g3nahgeeu/blog-images/1776175307597-image1_AaYpUUAos.jpg"
+                            alt="Professionals discussing accident-related support"
+                            loading="lazy"
+                        >
+
+                    </div>
 
                     <div class="service-card-content">
+
                         <div class="service-number">02</div>
 
                         <h3>Accident Compensation Support</h3>
@@ -614,23 +958,34 @@
                             assistance.
                         </p>
 
-                        <a href="contact.html">Enquire about this service →</a>
+                        <a href="request-service.html">
+                            Enquire about this service →
+                        </a>
+
                     </div>
 
                 </div>
+
             </div>
 
+            <!-- SERVICE 03: MEDIATION -->
 
-            <!-- MEDIATION -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4" id="mediation">
+
                 <div class="service-card">
 
-                    <img
-                        src="https://pananetafrica.co.ke/african-entrepreneurs-working-in-a-modern-office-c.jpg"
-                        alt="African business professionals collaborating around a table"
-                    >
+                    <div class="service-image-wrap">
+
+                        <img
+                            src="https://pananetafrica.co.ke/african-entrepreneurs-working-in-a-modern-office-c.jpg"
+                            alt="Business professionals in a collaborative discussion"
+                            loading="lazy"
+                        >
+
+                    </div>
 
                     <div class="service-card-content">
+
                         <div class="service-number">03</div>
 
                         <h3>Mediation Support</h3>
@@ -648,23 +1003,34 @@
                             qualified and authorised practitioners.
                         </p>
 
-                        <a href="contact.html">Enquire about this service →</a>
+                        <a href="request-service.html">
+                            Enquire about this service →
+                        </a>
+
                     </div>
 
                 </div>
+
             </div>
 
+            <!-- SERVICE 04: LEGAL PROCESS -->
 
-            <!-- LEGAL PROCESS -->
-            <div class="col-md-6 col-lg-6">
+            <div class="col-md-6 col-lg-6" id="legal-support">
+
                 <div class="service-card">
 
-                    <img
-                        src="https://www.lia.insure/img/lotan_team_boardroom.png"
-                        alt="African professionals in a formal business meeting"
-                    >
+                    <div class="service-image-wrap">
+
+                        <img
+                            src="https://www.lia.insure/img/lotan_team_boardroom.png"
+                            alt="Professionals in a formal business meeting"
+                            loading="lazy"
+                        >
+
+                    </div>
 
                     <div class="service-card-content">
+
                         <div class="service-number">04</div>
 
                         <h3>Legal Process Support</h3>
@@ -683,23 +1049,34 @@
                             of qualified legal professionals.
                         </p>
 
-                        <a href="contact.html">Enquire about this service →</a>
+                        <a href="request-service.html">
+                            Enquire about this service →
+                        </a>
+
                     </div>
 
                 </div>
+
             </div>
 
+            <!-- SERVICE 05: BUSINESS CONSULTANCY -->
 
-            <!-- BUSINESS CONSULTANCY -->
-            <div class="col-md-6 col-lg-6">
+            <div class="col-md-6 col-lg-6" id="business">
+
                 <div class="service-card">
 
-                    <img
-                        src="https://static.wixstatic.com/media/0afaa2_7be9d141f237452990ff0e32a1e1970b~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/0afaa2_7be9d141f237452990ff0e32a1e1970b~mv2.jpg"
-                        alt="African business professionals meeting and discussing business plans"
-                    >
+                    <div class="service-image-wrap">
+
+                        <img
+                            src="https://static.wixstatic.com/media/0afaa2_7be9d141f237452990ff0e32a1e1970b~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/0afaa2_7be9d141f237452990ff0e32a1e1970b~mv2.jpg"
+                            alt="Business professionals planning and discussing business operations"
+                            loading="lazy"
+                        >
+
+                    </div>
 
                     <div class="service-card-content">
+
                         <div class="service-number">05</div>
 
                         <h3>Business Consultancy</h3>
@@ -718,31 +1095,45 @@
                             identifying business support needs.
                         </p>
 
-                        <a href="contact.html">Enquire about this service →</a>
+                        <a href="request-service.html">
+                            Enquire about this service →
+                        </a>
+
                     </div>
 
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
+<!-- =========================
+     CLIENT SUPPORT
+========================= -->
 
-<!-- CLIENT SUPPORT -->
 <section class="support-section section-padding">
+
     <div class="container">
+
         <div class="row align-items-center g-5">
 
             <div class="col-lg-6">
+
                 <img
                     src="https://www.lia.insure/img/lotan_team_boardroom.png"
-                    alt="African business professionals discussing client needs"
+                    alt="Professionals discussing client needs"
                     class="support-image"
+                    loading="lazy"
                 >
+
             </div>
 
             <div class="col-lg-6">
+
                 <div class="eyebrow">Our Approach</div>
 
                 <h2 class="section-title serif">
@@ -757,28 +1148,41 @@
                 </p>
 
                 <ul class="support-list">
+
                     <li>We listen to understand your situation.</li>
+
                     <li>We clarify the support you are looking for.</li>
+
                     <li>We discuss relevant options and next steps.</li>
+
                     <li>We coordinate appropriate assistance where applicable.</li>
+
                     <li>We aim to maintain clear communication.</li>
+
                 </ul>
 
-                <a href="contact.html" class="btn btn-brand mt-3">
+                <a href="contact.html" class="btn-brand mt-3">
                     Start a Conversation
                 </a>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
+<!-- =========================
+     HOW WE WORK
+========================= -->
 
-<!-- PROCESS -->
 <section class="process-section section-padding">
+
     <div class="container">
 
         <div class="text-center mb-5">
+
             <div class="eyebrow">Working With Us</div>
 
             <h2 class="section-title serif">
@@ -789,85 +1193,121 @@
                 A straightforward starting point for discussing
                 the support you need.
             </p>
+
         </div>
 
         <div class="row g-4">
 
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-3">
+
                 <div class="process-card">
+
                     <span>01</span>
+
                     <h3>Make an Enquiry</h3>
+
                     <p>
                         Contact us and tell us briefly what kind
                         of assistance you are looking for.
                     </p>
+
                 </div>
+
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-3">
+
                 <div class="process-card">
+
                     <span>02</span>
+
                     <h3>Discuss Your Needs</h3>
+
                     <p>
                         We seek to understand your situation and
                         the support you may require.
                     </p>
+
                 </div>
+
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-3">
+
                 <div class="process-card">
+
                     <span>03</span>
+
                     <h3>Explore Next Steps</h3>
+
                     <p>
                         We discuss possible options and appropriate
                         support arrangements.
                     </p>
+
                 </div>
+
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-3">
+
                 <div class="process-card">
+
                     <span>04</span>
+
                     <h3>Move Forward</h3>
+
                     <p>
                         Where appropriate, we coordinate the agreed
                         next steps and maintain communication.
                     </p>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
+<!-- =========================
+     IMPORTANT SERVICE NOTE
+========================= -->
 
-<!-- IMPORTANT SERVICE NOTE -->
 <section class="section-padding">
+
     <div class="container">
 
         <div class="disclaimer">
+
             <h5 class="mb-2" style="color:var(--green);">
                 Important service information
             </h5>
 
             <p>
-                The descriptions on this page outline proposed service
-                areas and do not constitute insurance underwriting,
-                legal advice, legal representation or professional
-                mediation. Any regulated or specialist service will
-                be provided only within the company's applicable
-                authorisations and through appropriately qualified
-                professionals or providers.
+                The descriptions on this page outline the company's
+                service areas and do not constitute insurance
+                underwriting, legal advice, legal representation or
+                professional mediation. Any regulated or specialist
+                service will be provided only within the company's
+                applicable authorisations and through appropriately
+                qualified professionals or providers.
             </p>
+
         </div>
 
     </div>
+
 </section>
 
+<!-- =========================
+     CALL TO ACTION
+========================= -->
 
-<!-- CALL TO ACTION -->
 <section class="cta-section text-center">
+
     <div class="container">
 
         <div class="eyebrow">How Can We Help?</div>
@@ -882,68 +1322,154 @@
             way forward.
         </p>
 
-        <a href="contact.html" class="btn btn-brand">
+        <a href="request-service.html" class="btn-brand">
             Request a Service
         </a>
 
     </div>
+
 </section>
 
+<!-- =========================
+     FLOATING WHATSAPP
+========================= -->
 
-<!-- FOOTER -->
+<a
+    href="https://wa.me/254725546440?text=Hello%20BEEWEB%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with BEEWEB on WhatsApp"
+    title="Chat with us on WhatsApp"
+>
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.01 3C8.84 3 3 8.82 3 15.98c0 2.29.6 4.53 1.75 6.51L3 29l6.7-1.72a13 13 0 0 0 6.3 1.61h.01C23.17 28.89 29 23.06 29 15.9A12.9 12.9 0 0 0 16.01 3zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.5l-.39-.23-3.98 1.02 1.06-3.88-.25-.4a10.76 10.76 0 0 1-1.65-5.73c0-5.93 4.83-10.75 10.77-10.75 2.87 0 5.57 1.12 7.6 3.15a10.67 10.67 0 0 1 3.14 7.61c0 5.93-4.83 10.76-10.79 10.76zm5.9-8.06c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.15-.14.32-.37.48-.55.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.64s1.13 3.06 1.29 3.27c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+
+</a>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
 <footer>
+
     <div class="container">
 
         <div class="row g-5">
 
             <div class="col-lg-4">
+
                 <div class="footer-brand mb-3">BEEWEB</div>
 
                 <p>
                     Consultancy and Service Providers.
                     Practical support, delivered with care and clarity.
                 </p>
+
             </div>
 
             <div class="col-md-4 col-lg-2">
+
                 <h5>Quick Links</h5>
+
                 <a href="index.html">Home</a>
+
                 <a href="about.html">About Us</a>
+
                 <a href="services.html">Our Services</a>
+
+                <a href="why-choose-us.html">Why Choose Us</a>
+
                 <a href="insights.html">Insights</a>
+
                 <a href="contact.html">Contact</a>
+
             </div>
 
             <div class="col-md-4 col-lg-3">
+
                 <h5>Our Services</h5>
-                <a href="services.html">Insurance Guidance</a>
-                <a href="services.html">Accident Compensation</a>
-                <a href="services.html">Mediation Support</a>
-                <a href="services.html">Legal Process Support</a>
-                <a href="services.html">Business Consultancy</a>
+
+                <a href="services.html#insurance">Insurance Guidance</a>
+
+                <a href="services.html#accident-support">Accident Compensation</a>
+
+                <a href="services.html#mediation">Mediation Support</a>
+
+                <a href="services.html#legal-support">Legal Process Support</a>
+
+                <a href="services.html#business">Business Consultancy</a>
+
             </div>
 
             <div class="col-md-4 col-lg-3">
+
                 <h5>Get in Touch</h5>
+
                 <p class="mb-2">Kenya</p>
-                <a href="contact.html">Send an Enquiry</a>
+
+                <a href="tel:+254725546440">
+                    0725 546 440
+                </a>
+
+                <a href="https://wa.me/254725546440"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WhatsApp Us
+                </a>
+
+                <a href="contact.html">
+                    Send an Enquiry
+                </a>
+
             </div>
 
         </div>
 
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-            <span>© <span id="year"></span> BEEWEB Consultancy and Service Providers.</span>
+
+            <span>
+                © <span id="year"></span>
+                BEEWEB Consultancy and Service Providers.
+            </span>
+
             <span>All rights reserved.</span>
+
         </div>
 
     </div>
+
 </footer>
 
+<!-- =========================
+     SCRIPTS
+========================= -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // AUTOMATIC COPYRIGHT YEAR
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // NAVBAR SCROLL EFFECT
+
+    const mainNavbar = document.getElementById("mainNavbar");
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 30) {
+            mainNavbar.classList.add("scrolled");
+        } else {
+            mainNavbar.classList.remove("scrolled");
+        }
+
+    });
+
 </script>
 
 </body>
