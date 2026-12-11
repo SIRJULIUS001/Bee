@@ -1,1008 +1,846 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Insights | BEEWEB Consultancy and Service Providers</title>
-<meta name="description" content="Explore practical insights and informative articles for individuals, families and businesses in Kenya.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<style>
-:root {
-    --green: #173f35;
-    --deep: #102f28;
-    --copper: #bd6847;
-    --copper-dark: #9f5034;
-    --ivory: #f5f0e6;
-    --paper: #fcfbf8;
-    --ink: #202a27;
-    --muted: #68736e;
-    --line: #e4e7e1;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "DM Sans", sans-serif;
-    line-height: 1.7;
-}
-
-h1, h2, h3, h4 {
-    font-family: "Manrope", sans-serif;
-    letter-spacing: -.035em;
-}
-
-a {
-    text-decoration: none;
-}
-
-.section-pad {
-    padding: 90px 0;
-}
-
-.eyebrow {
-    color: var(--copper-dark);
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-}
-
-.section-title {
-    color: var(--deep);
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    font-weight: 800;
-    line-height: 1.15;
-}
-
-.muted {
-    color: var(--muted);
-}
-
-.btn-brand {
-    background: var(--copper);
-    border: 1px solid var(--copper);
-    border-radius: 50px;
-    color: white;
-    font-weight: 700;
-    padding: 13px 24px;
-    transition: .2s;
-}
-
-.btn-brand:hover {
-    background: var(--copper-dark);
-    border-color: var(--copper-dark);
-    color: white;
-    transform: translateY(-2px);
-}
-
-/* NAVIGATION */
-
-.topline {
-    background: var(--deep);
-    color: #e9eee9;
-    font-size: .8rem;
-    padding: 7px 0;
-}
-
-.navbar {
-    background: rgba(252,251,248,.97);
-    border-bottom: 1px solid #e9ece7;
-    padding: 12px 0;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-.brand img {
-    width: 53px;
-    height: 53px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.brand strong {
-    display: block;
-    color: var(--green);
-    font: 800 1rem Manrope;
-}
-
-.brand small {
-    display: block;
-    color: var(--muted);
-    font-size: .59rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-.nav-link {
-    color: #35443e !important;
-    font-weight: 600;
-    font-size: .9rem;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    color: var(--copper-dark) !important;
-}
-
-/* HERO */
-
-.page-hero {
-    background:
-        linear-gradient(90deg, rgba(12,44,37,.96), rgba(12,44,37,.78)),
-        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85")
-        center/cover;
-    padding: 105px 0;
-    color: white;
-}
-
-.page-hero .eyebrow {
-    color: #e8b69d;
-}
-
-.page-hero h1 {
-    font: 600 clamp(3rem,6vw,5rem)/1.08 "Playfair Display", serif;
-    max-width: 800px;
-    margin: 18px 0;
-}
-
-.page-hero p {
-    color: #ffffffd1;
-    max-width: 650px;
-    font-size: 1.05rem;
-}
-
-/* INTRO */
-
-.intro-image {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-    border-radius: 18px;
-}
-
-/* FEATURED ARTICLE */
-
-.featured {
-    background: var(--ivory);
-}
-
-.featured-card {
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-}
-
-.featured-card img {
-    width: 100%;
-    height: 100%;
-    min-height: 400px;
-    object-fit: cover;
-}
-
-.featured-content {
-    padding: 45px;
-}
-
-.category {
-    color: var(--copper-dark);
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-
-.featured-content h2 {
-    color: var(--green);
-    font: 600 clamp(2rem,3.5vw,2.8rem) "Playfair Display", serif;
-    margin: 17px 0;
-}
-
-.read-link {
-    color: var(--copper-dark);
-    font-weight: 700;
-}
-
-/* ARTICLE CARDS */
-
-.article-card {
-    height: 100%;
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: .25s;
-}
-
-.article-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px #173f3514;
-}
-
-.article-card img {
-    width: 100%;
-    height: 215px;
-    object-fit: cover;
-}
-
-.article-body {
-    padding: 25px;
-}
-
-.article-body h3 {
-    color: var(--green);
-    font-size: 1.15rem;
-    font-weight: 800;
-    line-height: 1.4;
-    margin: 12px 0;
-}
-
-.article-body p {
-    color: var(--muted);
-    font-size: .9rem;
-}
-
-.article-meta {
-    color: #8a938e;
-    font-size: .78rem;
-}
-
-/* CATEGORIES */
-
-.category-section {
-    background: var(--ivory);
-}
-
-.category-box {
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 23px;
-    height: 100%;
-    transition: .2s;
-}
-
-.category-box:hover {
-    border-color: var(--copper);
-    transform: translateY(-3px);
-}
-
-.category-box h3 {
-    color: var(--green);
-    font-size: 1rem;
-    font-weight: 800;
-}
-
-.category-box p {
-    color: var(--muted);
-    font-size: .85rem;
-    margin: 0;
-}
-
-/* NEWSLETTER */
-
-.newsletter {
-    background: var(--green);
-    color: white;
-    padding: 65px 0;
-}
-
-.newsletter h2 {
-    font: 600 clamp(2rem,4vw,3rem) "Playfair Display", serif;
-}
-
-.newsletter p {
-    color: #ffffffb9;
-}
-
-.newsletter-form input {
-    width: 100%;
-    border: 1px solid #ffffff55;
-    border-radius: 50px;
-    padding: 14px 20px;
-    background: #ffffff12;
-    color: white;
-    outline: none;
-}
-
-.newsletter-form input::placeholder {
-    color: #ffffffa0;
-}
-
-/* CTA AND FOOTER */
-
-.cta {
-    background: var(--ivory);
-    padding: 50px;
-    border-radius: 22px;
-}
-
-.cta h2 {
-    color: var(--green);
-    font: 600 clamp(2rem,4vw,3rem) "Playfair Display", serif;
-}
-
-footer {
-    background: var(--deep);
-    color: #ffffffbd;
-    padding: 65px 0 22px;
-}
-
-footer h3 {
-    color: white;
-    font-size: 1rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-}
-
-footer a {
-    display: block;
-    color: #ffffffbd;
-    font-size: .9rem;
-    margin: 8px 0;
-}
-
-footer a:hover {
-    color: #e8b69d;
-}
-
-.footer-bottom {
-    border-top: 1px solid #ffffff2b;
-    margin-top: 40px;
-    padding-top: 20px;
-    font-size: .8rem;
-}
-
-@media(max-width:767px) {
-    .section-pad {
-        padding: 65px 0;
-    }
-
-    .page-hero {
-        padding: 80px 0;
-    }
-
-    .featured-content {
-        padding: 28px;
-    }
-
-    .featured-card img {
-        min-height: 260px;
-    }
-
-    .intro-image {
-        height: 300px;
-    }
-
-    .cta {
-        padding: 30px 23px;
-    }
-
-    .navbar-collapse {
-        padding-top: 12px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Insights | BEEWEB Consultancy and Service Providers</title>
+
+    <meta name="description" content="Explore practical insights and informative articles for individuals, families and businesses in Kenya.">
+
+    <meta name="theme-color" content="#173f35">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Shared BEEWEB Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Manrope", sans-serif;
+            letter-spacing: -.035em;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .section-pad {
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            color: var(--copper-dark);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            color: var(--deep);
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* HERO */
+
+        .page-hero {
+            background:
+                linear-gradient(90deg, rgba(12,44,37,.96), rgba(12,44,37,.78)),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85")
+                center/cover;
+            padding: 105px 0;
+            color: white;
+            position: relative;
+        }
+
+        .page-hero .eyebrow {
+            color: #e8b69d;
+        }
+
+        .page-hero h1 {
+            font: 600 clamp(3rem,6vw,5rem)/1.08 "Playfair Display", serif;
+            max-width: 800px;
+            margin: 18px 0;
+        }
+
+        .page-hero p {
+            color: #ffffffd1;
+            max-width: 650px;
+            font-size: 1.05rem;
+        }
+
+        /* INTRO */
+
+        .intro-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        /* FEATURED ARTICLE */
+
+        .featured {
+            background: var(--ivory);
+        }
+
+        .featured-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 45px;
+        }
+
+        .category {
+            color: var(--copper-dark);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .featured-content h2 {
+            color: var(--green);
+            font: 600 clamp(2rem,3.5vw,2.8rem) "Playfair Display", serif;
+            margin: 17px 0;
+        }
+
+        .read-link {
+            color: var(--copper-dark);
+            font-weight: 700;
+            display: inline-block;
+            transition: .2s ease;
+        }
+
+        .read-link:hover {
+            color: var(--green);
+            transform: translateX(4px);
+        }
+
+        /* ARTICLE CARDS */
+
+        .article-card {
+            height: 100%;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #173f3514;
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+        }
+
+        .article-body {
+            padding: 25px;
+        }
+
+        .article-body h3 {
+            color: var(--green);
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin: 12px 0;
+        }
+
+        .article-body p {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .article-meta {
+            color: #8a938e;
+            font-size: .78rem;
+        }
+
+        /* CATEGORIES */
+
+        .category-section {
+            background: var(--ivory);
+        }
+
+        .category-box {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 23px;
+            height: 100%;
+            transition: .2s;
+        }
+
+        .category-box:hover {
+            border-color: var(--copper);
+            transform: translateY(-3px);
+        }
+
+        .category-box h3 {
+            color: var(--green);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .category-box p {
+            color: var(--muted);
+            font-size: .85rem;
+            margin: 0;
+        }
+
+        /* KNOWLEDGE HUB CTA */
+
+        .knowledge-cta {
+            background: var(--green);
+            color: white;
+            padding: 65px 0;
+        }
+
+        .knowledge-cta h2 {
+            font: 600 clamp(2rem,4vw,3rem) "Playfair Display", serif;
+        }
+
+        .knowledge-cta p {
+            color: #ffffffb9;
+        }
+
+        /* FINAL CTA */
+
+        .cta {
+            background: var(--ivory);
+            padding: 50px;
+            border-radius: 22px;
+        }
+
+        .cta h2 {
+            color: var(--green);
+            font: 600 clamp(2rem,4vw,3rem) "Playfair Display", serif;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991.98px) {
+
+            .section-pad {
+                padding: 75px 0;
+            }
+
+            .page-hero {
+                padding: 85px 0;
+            }
+
+            .featured-content {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 767px) {
+
+            .section-pad {
+                padding: 65px 0;
+            }
+
+            .page-hero {
+                padding: 80px 0;
+            }
+
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+
+            .featured-content {
+                padding: 28px;
+            }
+
+            .featured-card img {
+                min-height: 260px;
+                max-height: 300px;
+            }
+
+            .intro-image {
+                height: 300px;
+            }
+
+            .cta {
+                padding: 30px 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
+    <!-- SHARED NAVBAR -->
+    <div id="navbar-placeholder"></div>
 
-<div class="topline">
-    <div class="container d-flex justify-content-between">
-        <span>Professional support. Human service.</span>
-        <span class="d-none d-md-block">Serving individuals and businesses</span>
-    </div>
-</div>
+    <!-- HERO -->
+    <section class="page-hero">
+        <div class="container">
 
-<!-- NAVIGATION -->
+            <div class="eyebrow">Ideas · Knowledge · Perspective</div>
 
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
+            <h1>
+                Useful knowledge for everyday decisions.
+            </h1>
 
-        <a class="brand" href="index.html">
-            <!-- Replace with the exact embedded logo from beehive-index.html -->
-            <img src="images/logo.webp" alt="BEEWEB Logo">
+            <p>
+                Explore practical information and perspectives on
+                business, insurance awareness, professional support
+                and everyday matters affecting individuals and
+                organisations in Kenya.
+            </p>
 
-            <span>
-                <strong>BEEWEB</strong>
-                <small>Consultancy & Service Providers</small>
-            </span>
-        </a>
+        </div>
+    </section>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#mainNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+    <!-- INTRODUCTION -->
+    <section class="section-pad">
+        <div class="container">
 
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
+            <div class="row align-items-center g-5">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li>
+                <div class="col-lg-6">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="about.html">About Us</a>
-                </li>
+                    <div class="eyebrow mb-3">
+                        The BEEWEB Knowledge Hub
+                    </div>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="services.html">Services</a>
-                </li>
+                    <h2 class="section-title mb-4">
+                        Information that helps you make more informed decisions.
+                    </h2>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="why-choose-us.html">Why Choose Us</a>
-                </li>
+                    <p class="muted">
+                        Important decisions often begin with asking the
+                        right questions. Whether you are managing a
+                        business, considering insurance options or
+                        navigating a personal matter, reliable information
+                        can help you understand the issues involved.
+                    </p>
 
-                <li class="nav-item">
-                    <a class="nav-link active" href="insights.html">Insights</a>
-                </li>
+                    <p class="muted">
+                        Our Insights section is intended to share
+                        accessible, practical information relevant
+                        to the Kenyan environment.
+                    </p>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="contact.html">Contact</a>
-                </li>
+                </div>
 
-                <li class="nav-item ms-lg-2">
-                    <a href="contact.html" class="btn btn-brand">
-                        Request a Service
+                <div class="col-lg-6">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1100&q=85"
+                        alt="Professionals working together in a modern office"
+                        class="intro-image"
+                        loading="lazy"
+                    >
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED ARTICLE -->
+    <section class="featured section-pad">
+        <div class="container">
+
+            <div class="eyebrow mb-3">
+                Featured Reading
+            </div>
+
+            <div class="featured-card">
+                <div class="row g-0 align-items-center">
+
+                    <div class="col-lg-6">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85"
+                            alt="Business documents and planning materials"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="featured-content">
+
+                            <div class="category">
+                                Business & Consultancy
+                            </div>
+
+                            <h2>
+                                Why proper business planning matters for Kenyan SMEs
+                            </h2>
+
+                            <p class="muted">
+                                A practical introduction to understanding
+                                business goals, organising operations and
+                                preparing for sustainable growth.
+                            </p>
+
+                            <div class="article-meta mb-4">
+                                Sample article · 5 min read
+                            </div>
+
+                            <a href="#latest-articles" class="read-link">
+                                Explore our articles →
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LATEST ARTICLES -->
+    <section class="section-pad" id="latest-articles">
+        <div class="container">
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+
+                <div>
+                    <div class="eyebrow mb-3">
+                        Explore and Learn
+                    </div>
+
+                    <h2 class="section-title mb-0">
+                        Latest insights
+                    </h2>
+                </div>
+
+                <p class="muted mb-0">
+                    Practical topics for everyday life and business.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- ARTICLE 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85"
+                            alt="Business planning documents"
+                            loading="lazy"
+                        >
+
+                        <div class="article-body">
+
+                            <div class="category">Business</div>
+
+                            <h3>
+                                Five practical considerations when starting a business in Kenya
+                            </h3>
+
+                            <p>
+                                An introductory look at planning, business
+                                records, market understanding and the
+                                importance of seeking appropriate guidance.
+                            </p>
+
+                            <div class="article-meta mb-3">
+                                Sample article · 5 min read
+                            </div>
+
+                            <a href="contact.html" class="read-link">
+                                Ask us about this topic →
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ARTICLE 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85"
+                            alt="Professional reviewing documents"
+                            loading="lazy"
+                        >
+
+                        <div class="article-body">
+
+                            <div class="category">Insurance Awareness</div>
+
+                            <h3>
+                                Understanding the importance of reviewing your insurance cover
+                            </h3>
+
+                            <p>
+                                Why it is useful to understand policy
+                                terms, exclusions, coverage limits and
+                                the questions to ask an insurance provider.
+                            </p>
+
+                            <div class="article-meta mb-3">
+                                Sample article · 4 min read
+                            </div>
+
+                            <a href="contact.html" class="read-link">
+                                Ask us about this topic →
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ARTICLE 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=85"
+                            alt="Business professionals working together"
+                            loading="lazy"
+                        >
+
+                        <div class="article-body">
+
+                            <div class="category">Workplace</div>
+
+                            <h3>
+                                Building better communication in the workplace
+                            </h3>
+
+                            <p>
+                                Explore how clear communication,
+                                documentation and mutual respect can
+                                contribute to healthier working relationships.
+                            </p>
+
+                            <div class="article-meta mb-3">
+                                Sample article · 4 min read
+                            </div>
+
+                            <a href="contact.html" class="read-link">
+                                Ask us about this topic →
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ARTICLE 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
+                            alt="Entrepreneurs collaborating"
+                            loading="lazy"
+                        >
+
+                        <div class="article-body">
+
+                            <div class="category">Entrepreneurship</div>
+
+                            <h3>
+                                Why organised business records matter
+                            </h3>
+
+                            <p>
+                                An introduction to keeping useful
+                                financial, operational and administrative
+                                records in a growing business.
+                            </p>
+
+                            <div class="article-meta mb-3">
+                                Sample article · 5 min read
+                            </div>
+
+                            <a href="contact.html" class="read-link">
+                                Ask us about this topic →
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ARTICLE 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85"
+                            alt="People discussing an important matter"
+                            loading="lazy"
+                        >
+
+                        <div class="article-body">
+
+                            <div class="category">Conflict Resolution</div>
+
+                            <h3>
+                                The value of constructive conversations when disagreements arise
+                            </h3>
+
+                            <p>
+                                Discover how listening, respectful dialogue
+                                and appropriate dispute-resolution
+                                processes can help address disagreements.
+                            </p>
+
+                            <div class="article-meta mb-3">
+                                Sample article · 4 min read
+                            </div>
+
+                            <a href="contact.html" class="read-link">
+                                Ask us about this topic →
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ARTICLE 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=85"
+                            alt="Professionals collaborating in an office"
+                            loading="lazy"
+                        >
+
+                        <div class="article-body">
+
+                            <div class="category">Professional Support</div>
+
+                            <h3>
+                                Knowing when to seek professional assistance
+                            </h3>
+
+                            <p>
+                                Understanding when a situation may require
+                                guidance from a qualified specialist or
+                                an appropriately authorised service provider.
+                            </p>
+
+                            <div class="article-meta mb-3">
+                                Sample article · 3 min read
+                            </div>
+
+                            <a href="contact.html" class="read-link">
+                                Ask us about this topic →
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPIC CATEGORIES -->
+    <section class="category-section section-pad">
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <div class="eyebrow mb-3">
+                    Browse by Topic
+                </div>
+
+                <h2 class="section-title">
+                    Explore areas of interest
+                </h2>
+
+                <p class="muted">
+                    Our knowledge hub will grow around topics relevant
+                    to our clients and the wider Kenyan community.
+                </p>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-box">
+                        <h3>Business & Consultancy</h3>
+                        <p>
+                            Planning, administration and business operations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-box">
+                        <h3>Insurance Awareness</h3>
+                        <p>
+                            Understanding insurance concepts and policy considerations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-box">
+                        <h3>Workplace Matters</h3>
+                        <p>
+                            Communication, documentation and workplace relationships.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-box">
+                        <h3>Conflict Resolution</h3>
+                        <p>
+                            Constructive communication and dispute resolution.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KNOWLEDGE HUB CTA -->
+    <section class="knowledge-cta">
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-7">
+
+                    <div class="eyebrow mb-3" style="color:#e8b69d;">
+                        Stay Informed
+                    </div>
+
+                    <h2>
+                        Useful insights, shared with purpose.
+                    </h2>
+
+                    <p class="mb-0">
+                        We look forward to sharing informative articles
+                        and practical perspectives as our knowledge
+                        hub develops.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <p class="small">
+                        Interested in learning more about our work?
+                        Get in touch with our team.
+                    </p>
+
+                    <a href="contact.html" class="btn-brand">
+                        Get in Touch
                     </a>
-                </li>
 
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<!-- HERO -->
-
-<section class="page-hero">
-    <div class="container">
-
-        <div class="eyebrow">Ideas · Knowledge · Perspective</div>
-
-        <h1>
-            Useful knowledge for everyday decisions.
-        </h1>
-
-        <p>
-            Explore practical information and perspectives on
-            business, insurance awareness, professional support
-            and everyday matters affecting individuals and
-            organisations in Kenya.
-        </p>
-
-    </div>
-</section>
-
-<!-- INTRODUCTION -->
-
-<section class="section-pad">
-    <div class="container">
-
-        <div class="row align-items-center g-5">
-
-            <div class="col-lg-6">
-                <div class="eyebrow mb-3">The BEEWEB Knowledge Hub</div>
-
-                <h2 class="section-title mb-4">
-                    Information that helps you make more informed decisions.
-                </h2>
-
-                <p class="muted">
-                    Important decisions often begin with asking the
-                    right questions. Whether you are managing a
-                    business, considering insurance options or
-                    navigating a personal matter, reliable information
-                    can help you understand the issues involved.
-                </p>
-
-                <p class="muted">
-                    Our Insights section is intended to share
-                    accessible, practical information relevant
-                    to the Kenyan environment.
-                </p>
-            </div>
-
-            <div class="col-lg-6">
-                <img
-                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1100&q=85"
-                    alt="African professionals working together in a modern office"
-                    class="intro-image"
-                >
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- FEATURED ARTICLE -->
-
-<section class="featured section-pad">
-    <div class="container">
-
-        <div class="eyebrow mb-3">Featured Reading</div>
-
-        <div class="featured-card">
-            <div class="row g-0 align-items-center">
-
-                <div class="col-lg-6">
-                    <img
-                        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85"
-                        alt="Business documents and planning materials"
-                    >
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="featured-content">
-
-                        <div class="category">
-                            Business & Consultancy
-                        </div>
-
-                        <h2>
-                            Why proper business planning matters for Kenyan SMEs
-                        </h2>
-
-                        <p class="muted">
-                            A practical introduction to understanding
-                            business goals, organising operations and
-                            preparing for sustainable growth.
-                        </p>
-
-                        <div class="article-meta mb-4">
-                            Sample article · 5 min read
-                        </div>
-
-                        <a href="#latest-articles" class="read-link">
-                            Explore our articles →
-                        </a>
-
-                    </div>
                 </div>
 
             </div>
         </div>
+    </section>
 
-    </div>
-</section>
+    <!-- FINAL CTA -->
+    <section class="section-pad">
+        <div class="container">
 
-<!-- LATEST ARTICLES -->
+            <div class="cta text-center">
 
-<section class="section-pad" id="latest-articles">
-    <div class="container">
-
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
-
-            <div>
-                <div class="eyebrow mb-3">Explore and Learn</div>
-
-                <h2 class="section-title mb-0">
-                    Latest insights
-                </h2>
-            </div>
-
-            <p class="muted mb-0">
-                Practical topics for everyday life and business.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- ARTICLE 1 -->
-
-            <div class="col-md-6 col-lg-4">
-                <article class="article-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85"
-                        alt="Business planning documents"
-                    >
-
-                    <div class="article-body">
-
-                        <div class="category">Business</div>
-
-                        <h3>
-                            Five practical considerations when starting a business in Kenya
-                        </h3>
-
-                        <p>
-                            An introductory look at planning, business
-                            records, market understanding and the
-                            importance of seeking appropriate guidance.
-                        </p>
-
-                        <div class="article-meta mb-3">
-                            Sample article · 5 min read
-                        </div>
-
-                        <a href="contact.html" class="read-link">
-                            Ask us about this topic →
-                        </a>
-
-                    </div>
-                </article>
-            </div>
-
-            <!-- ARTICLE 2 -->
-
-            <div class="col-md-6 col-lg-4">
-                <article class="article-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85"
-                        alt="Professional reviewing documents"
-                    >
-
-                    <div class="article-body">
-
-                        <div class="category">Insurance Awareness</div>
-
-                        <h3>
-                            Understanding the importance of reviewing your insurance cover
-                        </h3>
-
-                        <p>
-                            Why it is useful to understand policy
-                            terms, exclusions, coverage limits and
-                            the questions to ask an insurance provider.
-                        </p>
-
-                        <div class="article-meta mb-3">
-                            Sample article · 4 min read
-                        </div>
-
-                        <a href="contact.html" class="read-link">
-                            Ask us about this topic →
-                        </a>
-
-                    </div>
-                </article>
-            </div>
-
-            <!-- ARTICLE 3 -->
-
-            <div class="col-md-6 col-lg-4">
-                <article class="article-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=85"
-                        alt="Business professionals working together"
-                    >
-
-                    <div class="article-body">
-
-                        <div class="category">Workplace</div>
-
-                        <h3>
-                            Building better communication in the workplace
-                        </h3>
-
-                        <p>
-                            Explore how clear communication,
-                            documentation and mutual respect can
-                            contribute to healthier working relationships.
-                        </p>
-
-                        <div class="article-meta mb-3">
-                            Sample article · 4 min read
-                        </div>
-
-                        <a href="contact.html" class="read-link">
-                            Ask us about this topic →
-                        </a>
-
-                    </div>
-                </article>
-            </div>
-
-            <!-- ARTICLE 4 -->
-
-            <div class="col-md-6 col-lg-4">
-                <article class="article-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
-                        alt="African entrepreneurs collaborating"
-                    >
-
-                    <div class="article-body">
-
-                        <div class="category">Entrepreneurship</div>
-
-                        <h3>
-                            Why organised business records matter
-                        </h3>
-
-                        <p>
-                            An introduction to keeping useful
-                            financial, operational and administrative
-                            records in a growing business.
-                        </p>
-
-                        <div class="article-meta mb-3">
-                            Sample article · 5 min read
-                        </div>
-
-                        <a href="contact.html" class="read-link">
-                            Ask us about this topic →
-                        </a>
-
-                    </div>
-                </article>
-            </div>
-
-            <!-- ARTICLE 5 -->
-
-            <div class="col-md-6 col-lg-4">
-                <article class="article-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85"
-                        alt="People discussing an important matter"
-                    >
-
-                    <div class="article-body">
-
-                        <div class="category">Conflict Resolution</div>
-
-                        <h3>
-                            The value of constructive conversations when disagreements arise
-                        </h3>
-
-                        <p>
-                            Discover how listening, respectful dialogue
-                            and appropriate dispute-resolution
-                            processes can help address disagreements.
-                        </p>
-
-                        <div class="article-meta mb-3">
-                            Sample article · 4 min read
-                        </div>
-
-                        <a href="contact.html" class="read-link">
-                            Ask us about this topic →
-                        </a>
-
-                    </div>
-                </article>
-            </div>
-
-            <!-- ARTICLE 6 -->
-
-            <div class="col-md-6 col-lg-4">
-                <article class="article-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=85"
-                        alt="Professionals collaborating in an office"
-                    >
-
-                    <div class="article-body">
-
-                        <div class="category">Professional Support</div>
-
-                        <h3>
-                            Knowing when to seek professional assistance
-                        </h3>
-
-                        <p>
-                            Understanding when a situation may require
-                            guidance from a qualified specialist or
-                            an appropriately authorised service provider.
-                        </p>
-
-                        <div class="article-meta mb-3">
-                            Sample article · 3 min read
-                        </div>
-
-                        <a href="contact.html" class="read-link">
-                            Ask us about this topic →
-                        </a>
-
-                    </div>
-                </article>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- TOPIC CATEGORIES -->
-
-<section class="category-section section-pad">
-    <div class="container">
-
-        <div class="text-center mb-5">
-            <div class="eyebrow mb-3">Browse by Topic</div>
-
-            <h2 class="section-title">
-                Explore areas of interest
-            </h2>
-
-            <p class="muted">
-                Our knowledge hub will grow around topics relevant
-                to our clients and the wider Kenyan community.
-            </p>
-        </div>
-
-        <div class="row g-3">
-
-            <div class="col-md-6 col-lg-3">
-                <div class="category-box">
-                    <h3>Business & Consultancy</h3>
-                    <p>Planning, administration and business operations.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="category-box">
-                    <h3>Insurance Awareness</h3>
-                    <p>Understanding insurance concepts and policy considerations.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="category-box">
-                    <h3>Workplace Matters</h3>
-                    <p>Communication, documentation and workplace relationships.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="category-box">
-                    <h3>Conflict Resolution</h3>
-                    <p>Constructive communication and dispute resolution.</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- NEWSLETTER PLACEHOLDER -->
-
-<section class="newsletter">
-    <div class="container">
-        <div class="row align-items-center g-4">
-
-            <div class="col-lg-7">
-                <div class="eyebrow mb-3" style="color:#e8b69d;">
-                    Stay Informed
+                <div class="eyebrow mb-3">
+                    Need More Information?
                 </div>
 
                 <h2>
-                    Useful insights, shared with purpose.
+                    Have a question about one of our service areas?
                 </h2>
 
-                <p class="mb-0">
-                    We look forward to sharing informative articles
-                    and practical perspectives as our knowledge
-                    hub develops.
-                </p>
-            </div>
-
-            <div class="col-lg-5">
-                <p class="small">
-                    Interested in receiving updates? Contact our team.
+                <p class="muted mx-auto mt-3 mb-4" style="max-width:650px;">
+                    Our team welcomes enquiries from individuals,
+                    entrepreneurs and organisations looking for
+                    appropriate professional support.
                 </p>
 
-                <a href="contact.html" class="btn btn-brand">
-                    Get in Touch
+                <a href="contact.html" class="btn-brand">
+                    Contact BEEWEB
                 </a>
+
             </div>
 
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- CTA -->
+    <!-- SHARED FOOTER -->
+    <div id="footer-placeholder"></div>
 
-<section class="section-pad">
-    <div class="container">
+    <!-- SHARED WHATSAPP -->
+    <div id="whatsapp-placeholder"></div>
 
-        <div class="cta text-center">
-            <div class="eyebrow mb-3">Need More Information?</div>
-
-            <h2>
-                Have a question about one of our service areas?
-            </h2>
-
-            <p class="muted mx-auto mt-3 mb-4" style="max-width:650px;">
-                Our team welcomes enquiries from individuals,
-                entrepreneurs and organisations looking for
-                appropriate professional support.
-            </p>
-
-            <a href="contact.html" class="btn btn-brand">
-                Contact BEEWEB
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-    <div class="container">
-
-        <div class="row g-5">
-
-            <div class="col-lg-4">
-                <h3>BEEWEB</h3>
-
-                <p>
-                    Consultancy and Service Providers.
-                    Practical support, delivered with care and clarity.
-                </p>
-            </div>
-
-            <div class="col-md-4 col-lg-2">
-                <h3>Quick Links</h3>
-
-                <a href="index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="services.html">Services</a>
-                <a href="why-choose-us.html">Why Choose Us</a>
-                <a href="insights.html">Insights</a>
-            </div>
-
-            <div class="col-md-4 col-lg-3">
-                <h3>Our Services</h3>
-
-                <a href="services.html">Insurance Guidance</a>
-                <a href="services.html">Accident Compensation</a>
-                <a href="services.html">Mediation Support</a>
-                <a href="services.html">Legal Process Support</a>
-                <a href="services.html">Business Consultancy</a>
-            </div>
-
-            <div class="col-md-4 col-lg-3">
-                <h3>Get in Touch</h3>
-
-                <p>Kenya</p>
-                <a href="contact.html">Send an Enquiry</a>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-            <span>© <span id="year"></span> BEEWEB Consultancy and Service Providers.</span>
-            <span>All rights reserved.</span>
-        </div>
-
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/components.js"></script>
 
 </body>
 </html>
