@@ -1,46 +1,50 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
 
-    const navbarContainer = document.getElementById("navbar-placeholder");
+    async function loadComponent(placeholderId, filePath) {
+        const placeholder = document.getElementById(placeholderId);
 
-    if (!navbarContainer) {
-        return;
+        if (!placeholder) return;
+
+        try {
+            const response = await fetch(filePath);
+
+            if (!response.ok) {
+                throw new Error(`Could not load ${filePath}`);
+            }
+
+            placeholder.innerHTML = await response.text();
+
+        } catch (error) {
+            console.error("BEEWEB component error:", error);
+            placeholder.innerHTML = "";
+        }
     }
 
-    // Locate navbar.html relative to this JavaScript file.
-    const componentUrl = new URL(
-        "../components/navbar.html",
-        document.currentScript?.src || document.baseURI
-    );
+    // Load shared components
+    await Promise.all([
+        loadComponent("navbar-placeholder", "components/navbar.html"),
+        loadComponent("footer-placeholder", "components/footer.html"),
+        loadComponent("whatsapp-placeholder", "components/whatsapp.html")
+    ]);
 
-    try {
-        const response = await fetch(componentUrl);
+    // Highlight active navigation link
+    const navbar = document.getElementById("navbar");
 
-        if (!response.ok) {
-            throw new Error("Could not load the navigation component.");
-        }
-
-        navbarContainer.innerHTML = await response.text();
-
-        const navbar = document.getElementById("navbar");
-
-        // Detect the current page.
+    if (navbar) {
         const currentPage =
             window.location.pathname.split("/").pop() || "index.html";
 
-        // Highlight the matching navigation link.
         navbar.querySelectorAll(".nav-link").forEach(link => {
-
             const linkPage = new URL(link.href).pathname.split("/").pop();
 
             if (linkPage === currentPage) {
                 link.classList.add("active");
                 link.setAttribute("aria-current", "page");
             }
-
         });
 
-        // Apply navbar shadow when scrolling.
+        // Navbar shadow when scrolling
         function updateNavbarShadow() {
             navbar.classList.toggle("scrolled", window.scrollY > 20);
         }
@@ -50,11 +54,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         window.addEventListener("scroll", updateNavbarShadow, {
             passive: true
         });
-
-    } catch (error) {
-        console.error("BEEWEB navigation error:", error);
-        navbarContainer.innerHTML =
-            '<p class="text-danger text-center">Navigation could not be loaded.</p>';
     }
+
+    // Update copyright year
+    document.querySelectorAll(".current-year").forEach(element => {
+        element.textContent = new Date().getFullYear();
+    });
 
 });
