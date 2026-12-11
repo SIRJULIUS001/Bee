@@ -1,16 +1,23 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Request a Service | BEEWEB Consultancy</title>
-    <meta name="description" content="Submit a service request to BEEWEB Consultancy and Service Providers.">
+    <title>Request a Service | BEEWEB Consultancy and Service Providers</title>
+
+    <meta name="description" content="Submit a service request to BEEWEB Consultancy and Service Providers. Tell us what support you need and how we can contact you.">
+
+    <meta name="theme-color" content="#173f35">
+
+    <link rel="icon" href="images/logo.webp" type="image/webp">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
         :root {
@@ -36,7 +43,7 @@
             line-height: 1.7;
         }
 
-        h1, h2, h3, h4 {
+        h1, h2, h3, h4, h5 {
             font-family: 'Manrope', sans-serif;
             letter-spacing: -0.03em;
         }
@@ -54,45 +61,7 @@
             font-size: 13px;
         }
 
-        /* NAVIGATION */
-
-        .navbar {
-            background: var(--paper);
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .navbar-brand {
-            color: var(--forest);
-            font-family: 'Manrope', sans-serif;
-            font-weight: 800;
-            font-size: 19px;
-        }
-
-        .navbar-brand img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
-
-        .brand-subtitle {
-            display: block;
-            font-size: 9px;
-            letter-spacing: 2px;
-            color: var(--muted);
-        }
-
-        .nav-link {
-            color: #46534e;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 10px 13px !important;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--copper);
-        }
+        /* BUTTONS */
 
         .btn-copper {
             background: var(--copper);
@@ -111,12 +80,34 @@
             transform: translateY(-2px);
         }
 
+        .btn-copper:focus-visible {
+            outline: 3px solid rgba(189,104,71,.35);
+            outline-offset: 3px;
+        }
+
         /* HERO */
 
         .page-hero {
             background: var(--forest);
             color: white;
             padding: 85px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -110px;
+            top: -180px;
+            box-shadow:
+                0 0 0 45px rgba(255,255,255,.025),
+                0 0 0 90px rgba(255,255,255,.02);
+            pointer-events: none;
         }
 
         .eyebrow {
@@ -168,11 +159,12 @@
             max-width: 650px;
         }
 
-        /* FORM */
+        /* REQUEST FORM */
 
         .request-card {
             background: white;
             border: 1px solid var(--border);
+            border-radius: 5px;
             padding: 40px;
             box-shadow: 0 15px 45px rgba(27,44,37,.05);
         }
@@ -199,6 +191,7 @@
             border-radius: 3px;
             padding: 13px;
             font-size: 14px;
+            background-color: white;
         }
 
         .form-control:focus,
@@ -215,6 +208,20 @@
         .form-text {
             font-size: 12px;
             color: var(--muted);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--forest);
+            border-color: var(--forest);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(23,63,53,.08);
+        }
+
+        #formNotice {
+            line-height: 1.6;
         }
 
         /* SIDE INFORMATION */
@@ -293,53 +300,15 @@
             font-weight: 800;
         }
 
-        /* FOOTER */
+        /* RESPONSIVE */
 
-        footer {
-            background: var(--deep);
-            color: rgba(255,255,255,.7);
-            padding: 60px 0 25px;
-        }
-
-        footer h5 {
-            color: white;
-            font-weight: 800;
-            font-size: 16px;
-            margin-bottom: 18px;
-        }
-
-        footer a {
-            display: block;
-            color: rgba(255,255,255,.7);
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        footer a:hover {
-            color: #e6a187;
-        }
-
-        .footer-brand {
-            color: white;
-            font-size: 22px;
-            font-weight: 800;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,.13);
-            padding-top: 20px;
-            margin-top: 40px;
-            font-size: 12px;
-            color: rgba(255,255,255,.5);
-        }
-
-        @media(max-width: 991px) {
-            .navbar-collapse {
-                padding-top: 15px;
+        @media (max-width: 991px) {
+            .request-card {
+                padding: 32px;
             }
         }
 
-        @media(max-width: 575px) {
+        @media (max-width: 575px) {
             .request-card {
                 padding: 24px;
             }
@@ -351,478 +320,579 @@
             .side-panel {
                 padding: 25px;
             }
+
+            .section-padding {
+                padding: 65px 0;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
+    <!-- TOP BAR -->
 
-<div class="topbar">
-    <div class="container d-flex justify-content-between flex-wrap gap-2">
-        <span>Professional support. Practical solutions.</span>
-        <span>Serving individuals, families and businesses in Kenya</span>
-    </div>
-</div>
-
-<!-- NAVIGATION -->
-
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.webp" alt="BEEWEB Consultancy Logo">
-
-            <span>
-                BEEWEB
-                <span class="brand-subtitle">
-                    CONSULTANCY & SERVICE PROVIDERS
-                </span>
-            </span>
-        </a>
-
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav"
-                aria-controls="mainNav"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNav">
-
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="about.html">About Us</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="services.html">Services</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="why-choose-us.html">Why Choose Us</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="insights.html">Insights</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="contact.html">Contact</a>
-                </li>
-
-                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                    <a class="btn btn-copper active" href="request-service.html">
-                        Request a Service
-                    </a>
-                </li>
-
-            </ul>
-
+    <div class="topbar">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span>Professional support. Practical solutions.</span>
+            <span>Serving individuals, families and businesses in Kenya</span>
         </div>
     </div>
-</nav>
 
-<!-- HERO -->
+    <!-- SHARED NAVBAR -->
 
-<header class="page-hero">
-    <div class="container">
+    <div id="navbar-placeholder"></div>
 
-        <div class="eyebrow">Service Request</div>
+    <!-- HERO -->
 
-        <h1>Tell us what you need. Let's find a way forward.</h1>
+    <header class="page-hero">
+        <div class="container position-relative" style="z-index:1">
 
-        <p>
-            Use this form to tell us about the service you are looking for.
-            Providing a little information helps us understand your needs
-            and determine the appropriate next step.
-        </p>
+            <div class="eyebrow">Service Request</div>
 
-    </div>
-</header>
+            <h1>Tell us what you need. Let's find a way forward.</h1>
 
-<!-- REQUEST FORM -->
+            <p>
+                Use this form to tell us about the service you are looking for.
+                Providing a little information helps us understand your needs
+                and determine the appropriate next step.
+            </p>
 
-<section class="section-padding">
-    <div class="container">
+        </div>
+    </header>
 
-        <div class="row g-5">
+    <!-- REQUEST FORM -->
 
-            <!-- MAIN FORM -->
+    <section class="section-padding" id="request">
 
-            <div class="col-lg-8">
+        <div class="container">
 
-                <div class="section-label">Submit your request</div>
+            <div class="row g-5">
 
-                <h2 class="section-heading mb-3">
-                    Request a service
-                </h2>
+                <!-- MAIN FORM -->
 
-                <p class="section-description mb-4">
-                    Complete the sections below. Please avoid including
-                    sensitive personal documents or confidential information
-                    at this initial enquiry stage.
-                </p>
+                <div class="col-lg-8">
 
-                <div class="request-card">
+                    <div class="section-label">Submit your request</div>
 
-                    <form id="serviceRequestForm">
+                    <h2 class="section-heading mb-3">
+                        Request a service
+                    </h2>
 
-                        <!-- PERSONAL INFORMATION -->
+                    <p class="section-description mb-4">
+                        Complete the sections below. Please avoid including
+                        sensitive personal documents or confidential
+                        information at this initial enquiry stage.
+                    </p>
 
-                        <h3 class="form-section-title">
-                            01. Your Information
-                        </h3>
+                    <div class="request-card">
 
-                        <div class="row g-3 mb-5">
+                        <form id="serviceRequestForm">
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="fullName">
-                                    Full Name *
-                                </label>
+                            <!-- PERSONAL INFORMATION -->
 
-                                <input type="text" class="form-control"
-                                       id="fullName" name="full_name"
-                                       placeholder="Enter your full name"
-                                       required>
+                            <h3 class="form-section-title">
+                                01. Your Information
+                            </h3>
+
+                            <div class="row g-3 mb-5">
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="fullName">
+                                        Full Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="fullName"
+                                        name="full_name"
+                                        placeholder="Enter your full name"
+                                        autocomplete="name"
+                                        required>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="phone">
+                                        Phone Number *
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        class="form-control"
+                                        id="phone"
+                                        name="phone"
+                                        placeholder="+254 7XX XXX XXX"
+                                        autocomplete="tel"
+                                        required>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="email">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        id="email"
+                                        name="email"
+                                        placeholder="example@email.com"
+                                        autocomplete="email">
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="location">
+                                        Town / County
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="location"
+                                        name="location"
+                                        placeholder="e.g. Nairobi"
+                                        autocomplete="address-level2">
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="clientType">
+                                        I am enquiring as *
+                                    </label>
+
+                                    <select
+                                        class="form-select"
+                                        id="clientType"
+                                        name="client_type"
+                                        required>
+
+                                        <option value="" selected disabled>
+                                            Select an option
+                                        </option>
+
+                                        <option value="individual">
+                                            Individual
+                                        </option>
+
+                                        <option value="business">
+                                            Business
+                                        </option>
+
+                                        <option value="organisation">
+                                            Organisation
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="organisation">
+                                        Business / Organisation Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="organisation"
+                                        name="organisation"
+                                        placeholder="Optional"
+                                        autocomplete="organization">
+
+                                </div>
+
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="phone">
-                                    Phone Number *
-                                </label>
+                            <!-- SERVICE INFORMATION -->
 
-                                <input type="tel" class="form-control"
-                                       id="phone" name="phone"
-                                       placeholder="+254 7XX XXX XXX"
-                                       required>
-                            </div>
+                            <h3 class="form-section-title">
+                                02. Service Details
+                            </h3>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="email">
-                                    Email Address
-                                </label>
+                            <div class="row g-3 mb-5">
 
-                                <input type="email" class="form-control"
-                                       id="email" name="email"
-                                       placeholder="example@email.com">
-                            </div>
+                                <div class="col-md-6">
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="location">
-                                    Town / County
-                                </label>
+                                    <label class="form-label" for="service">
+                                        Select a Service *
+                                    </label>
 
-                                <input type="text" class="form-control"
-                                       id="location" name="location"
-                                       placeholder="e.g. Nairobi">
-                            </div>
+                                    <select
+                                        class="form-select"
+                                        id="service"
+                                        name="service"
+                                        required>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="clientType">
-                                    I am enquiring as *
-                                </label>
+                                        <option value="" selected disabled>
+                                            Choose a service
+                                        </option>
 
-                                <select class="form-select" id="clientType"
-                                        name="client_type" required>
+                                        <option value="insurance">
+                                            Insurance Guidance
+                                        </option>
 
-                                    <option value="" selected disabled>
-                                        Select an option
-                                    </option>
+                                        <option value="compensation">
+                                            Accident Compensation Support
+                                        </option>
 
-                                    <option value="individual">Individual</option>
-                                    <option value="business">Business</option>
-                                    <option value="organisation">Organisation</option>
+                                        <option value="mediation">
+                                            Mediation Support
+                                        </option>
 
-                                </select>
-                            </div>
+                                        <option value="legal-process">
+                                            Legal Process Support
+                                        </option>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="organisation">
-                                    Business / Organisation Name
-                                </label>
+                                        <option value="business">
+                                            Business Consultancy
+                                        </option>
 
-                                <input type="text" class="form-control"
-                                       id="organisation" name="organisation"
-                                       placeholder="Optional">
-                            </div>
+                                        <option value="other">
+                                            Other / Not Sure
+                                        </option>
 
-                        </div>
+                                    </select>
 
-                        <!-- SERVICE INFORMATION -->
+                                </div>
 
-                        <h3 class="form-section-title">
-                            02. Service Details
-                        </h3>
+                                <div class="col-md-6">
 
-                        <div class="row g-3 mb-5">
+                                    <label class="form-label" for="urgency">
+                                        When do you need assistance?
+                                    </label>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="service">
-                                    Select a Service *
-                                </label>
-
-                                <select class="form-select" id="service"
-                                        name="service" required>
-
-                                    <option value="" selected disabled>
-                                        Choose a service
-                                    </option>
-
-                                    <option value="insurance">
-                                        Insurance Guidance
-                                    </option>
-
-                                    <option value="compensation">
-                                        Accident Compensation Support
-                                    </option>
-
-                                    <option value="mediation">
-                                        Mediation Support
-                                    </option>
-
-                                    <option value="legal-process">
-                                        Legal Process Support
-                                    </option>
-
-                                    <option value="business">
-                                        Business Consultancy
-                                    </option>
-
-                                    <option value="other">
-                                        Other / Not Sure
-                                    </option>
-
-                                </select>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="urgency">
-                                    When do you need assistance?
-                                </label>
-
-                                <select class="form-select" id="urgency"
+                                    <select
+                                        class="form-select"
+                                        id="urgency"
                                         name="urgency">
 
-                                    <option value="" selected>
-                                        Select timeframe
-                                    </option>
+                                        <option value="" selected>
+                                            Select timeframe
+                                        </option>
 
-                                    <option>As soon as possible</option>
-                                    <option>Within a few days</option>
-                                    <option>Within a few weeks</option>
-                                    <option>Planning ahead</option>
+                                        <option value="asap">
+                                            As soon as possible
+                                        </option>
 
-                                </select>
-                            </div>
+                                        <option value="few-days">
+                                            Within a few days
+                                        </option>
 
-                            <div class="col-12">
-                                <label class="form-label" for="subject">
-                                    Request Subject *
-                                </label>
+                                        <option value="few-weeks">
+                                            Within a few weeks
+                                        </option>
 
-                                <input type="text" class="form-control"
-                                       id="subject" name="subject"
-                                       placeholder="Briefly describe what you need"
-                                       required>
-                            </div>
+                                        <option value="planning">
+                                            Planning ahead
+                                        </option>
 
-                            <div class="col-12">
-                                <label class="form-label" for="description">
-                                    Describe Your Request *
-                                </label>
+                                    </select>
 
-                                <textarea class="form-control"
-                                          id="description"
-                                          name="description"
-                                          placeholder="Explain what support you are looking for..."
-                                          required></textarea>
-
-                                <div class="form-text">
-                                    Please provide enough information to help
-                                    us understand your enquiry. Do not submit
-                                    sensitive documents through this initial form.
                                 </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label" for="subject">
+                                        Request Subject *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="subject"
+                                        name="subject"
+                                        placeholder="Briefly describe what you need"
+                                        required>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label" for="description">
+                                        Describe Your Request *
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="description"
+                                        name="description"
+                                        placeholder="Explain what support you are looking for..."
+                                        required></textarea>
+
+                                    <div class="form-text">
+                                        Please provide enough information
+                                        to help us understand your enquiry.
+                                        Do not submit sensitive documents
+                                        through this initial form.
+                                    </div>
+
+                                </div>
+
                             </div>
 
-                        </div>
+                            <!-- PREFERRED CONTACT -->
 
-                        <!-- PREFERRED CONTACT -->
+                            <h3 class="form-section-title">
+                                03. Preferred Communication
+                            </h3>
 
-                        <h3 class="form-section-title">
-                            03. Preferred Communication
-                        </h3>
+                            <div class="row g-3 mb-4">
 
-                        <div class="row g-3 mb-4">
+                                <div class="col-md-6">
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="contactMethod">
-                                    Preferred Contact Method
-                                </label>
+                                    <label class="form-label" for="contactMethod">
+                                        Preferred Contact Method
+                                    </label>
 
-                                <select class="form-select"
+                                    <select
+                                        class="form-select"
                                         id="contactMethod"
                                         name="contact_method">
 
-                                    <option value="phone">Phone Call</option>
-                                    <option value="whatsapp">WhatsApp</option>
-                                    <option value="email">Email</option>
+                                        <option value="phone">
+                                            Phone Call
+                                        </option>
 
-                                </select>
-                            </div>
+                                        <option value="whatsapp">
+                                            WhatsApp
+                                        </option>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="contactTime">
-                                    Convenient Time
-                                </label>
+                                        <option value="email">
+                                            Email
+                                        </option>
 
-                                <select class="form-select"
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" for="contactTime">
+                                        Convenient Time
+                                    </label>
+
+                                    <select
+                                        class="form-select"
                                         id="contactTime"
                                         name="contact_time">
 
-                                    <option value="">Any convenient time</option>
-                                    <option>Morning</option>
-                                    <option>Afternoon</option>
-                                    <option>Evening</option>
+                                        <option value="">
+                                            Any convenient time
+                                        </option>
 
-                                </select>
+                                        <option value="morning">
+                                            Morning
+                                        </option>
+
+                                        <option value="afternoon">
+                                            Afternoon
+                                        </option>
+
+                                        <option value="evening">
+                                            Evening
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- CONSENT -->
+
+                            <div class="form-check mb-4">
+
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="consent"
+                                    name="consent"
+                                    value="yes"
+                                    required>
+
+                                <label
+                                    class="form-check-label small text-secondary"
+                                    for="consent">
+
+                                    I agree that BEEWEB may use the
+                                    information provided to contact me
+                                    regarding this request.
+
+                                </label>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-copper">
+
+                                Submit Service Request →
+
+                            </button>
+
+                            <p
+                                class="small text-secondary mt-3 mb-0"
+                                id="formNotice"
+                                aria-live="polite">
+
+                                This form is a demonstration and is not yet
+                                connected to message delivery. Submitting it
+                                will not send your request.
+
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDEBAR -->
+
+                <div class="col-lg-4">
+
+                    <div class="side-panel">
+
+                        <div class="section-label">
+                            What happens next?
+                        </div>
+
+                        <h3>Simple steps. Clear communication.</h3>
+
+                        <p class="text-secondary small">
+                            We aim to make the process of requesting support
+                            straightforward and easy to understand.
+                        </p>
+
+                        <div class="step-item">
+
+                            <div class="step-number">01</div>
+
+                            <div>
+                                <h5>Submit your request</h5>
+
+                                <p>
+                                    Tell us what you need and provide your
+                                    preferred contact details.
+                                </p>
                             </div>
 
                         </div>
 
-                        <!-- CONSENT -->
+                        <div class="step-item">
 
-                        <div class="form-check mb-4">
+                            <div class="step-number">02</div>
 
-                            <input class="form-check-input"
-                                   type="checkbox"
-                                   id="consent"
-                                   required>
+                            <div>
+                                <h5>We review your enquiry</h5>
 
-                            <label class="form-check-label small text-secondary"
-                                   for="consent">
-
-                                I agree that BEEWEB may use the information
-                                provided to contact me regarding this request.
-
-                            </label>
+                                <p>
+                                    The information is reviewed to understand
+                                    the nature of your request.
+                                </p>
+                            </div>
 
                         </div>
 
-                        <button type="submit" class="btn btn-copper">
-                            Submit Service Request →
-                        </button>
+                        <div class="step-item">
 
-                        <p class="small text-secondary mt-3 mb-0"
-                           id="formNotice" aria-live="polite">
-                            This form is a demonstration and is not yet
-                            connected to message delivery.
+                            <div class="step-number">03</div>
+
+                            <div>
+                                <h5>We get in touch</h5>
+
+                                <p>
+                                    We contact you to discuss the enquiry
+                                    and possible next steps.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="step-item">
+
+                            <div class="step-number">04</div>
+
+                            <div>
+                                <h5>Agree on the way forward</h5>
+
+                                <p>
+                                    Where the request falls within our
+                                    services, we discuss how to proceed.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="notice-panel">
+
+                        <h4>Need to speak to someone?</h4>
+
+                        <p>
+                            If you would prefer to discuss your enquiry
+                            directly, visit our contact page for the
+                            available communication channels.
                         </p>
 
-                    </form>
+                        <a
+                            href="contact.html"
+                            class="btn btn-outline-light btn-sm mt-3">
+
+                            Contact Us →
+
+                        </a>
+
+                    </div>
 
                 </div>
 
             </div>
 
-            <!-- RIGHT SIDEBAR -->
+        </div>
 
-            <div class="col-lg-4">
+    </section>
 
-                <div class="side-panel">
+    <!-- CTA -->
 
-                    <div class="section-label">What happens next?</div>
+    <section class="cta-section">
 
-                    <h3>Simple steps. Clear communication.</h3>
+        <div class="container">
 
-                    <p class="text-secondary small">
-                        We aim to make the process of requesting support
-                        straightforward and easy to understand.
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="section-label">
+                        Need more information?
+                    </div>
+
+                    <h2 class="mb-2">
+                        Not sure which service is right for you?
+                    </h2>
+
+                    <p class="text-secondary mb-0">
+                        Explore our services or contact our team for
+                        clarification before submitting a request.
                     </p>
-
-                    <div class="step-item">
-
-                        <div class="step-number">01</div>
-
-                        <div>
-                            <h5>Submit your request</h5>
-
-                            <p>
-                                Tell us what you need and provide your
-                                preferred contact details.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="step-item">
-
-                        <div class="step-number">02</div>
-
-                        <div>
-                            <h5>We review your enquiry</h5>
-
-                            <p>
-                                The information is reviewed to understand
-                                the nature of your request.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="step-item">
-
-                        <div class="step-number">03</div>
-
-                        <div>
-                            <h5>We get in touch</h5>
-
-                            <p>
-                                We contact you to discuss the enquiry
-                                and possible next steps.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="step-item">
-
-                        <div class="step-number">04</div>
-
-                        <div>
-                            <h5>Agree on the way forward</h5>
-
-                            <p>
-                                Where the request falls within our
-                                services, we discuss how to proceed.
-                            </p>
-                        </div>
-
-                    </div>
 
                 </div>
 
-                <div class="notice-panel">
+                <div class="col-lg-4 text-lg-end">
 
-                    <h4>Need to speak to someone?</h4>
-
-                    <p>
-                        If you would prefer to discuss your enquiry
-                        directly, visit our contact page for the
-                        available communication channels.
-                    </p>
-
-                    <a href="contact.html"
-                       class="btn btn-outline-light btn-sm mt-3">
-                        Contact Us →
+                    <a href="services.html" class="btn btn-copper">
+                        Explore Our Services →
                     </a>
 
                 </div>
@@ -831,134 +901,61 @@
 
         </div>
 
-    </div>
-</section>
+    </section>
 
-<!-- CTA -->
+    <!-- SHARED FOOTER -->
 
-<section class="cta-section">
-    <div class="container">
+    <div id="footer-placeholder"></div>
 
-        <div class="row align-items-center g-4">
+    <!-- SHARED WHATSAPP BUTTON -->
 
-            <div class="col-lg-8">
+    <div id="whatsapp-placeholder"></div>
 
-                <div class="section-label">Need more information?</div>
+    <!-- SCRIPTS -->
 
-                <h2 class="mb-2">
-                    Not sure which service is right for you?
-                </h2>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-                <p class="text-secondary mb-0">
-                    Explore our services or contact our team for
-                    clarification before submitting a request.
-                </p>
+    <script src="js/components.js"></script>
 
-            </div>
+    <script>
+        /*
+         * Front-end demonstration only.
+         *
+         * This form does not send or store requests.
+         * Connect it to the production backend or an approved
+         * form-handling service before launch.
+         */
 
-            <div class="col-lg-4 text-lg-end">
+        document.addEventListener("DOMContentLoaded", function () {
 
-                <a href="services.html" class="btn btn-copper">
-                    Explore Our Services →
-                </a>
+            const serviceRequestForm =
+                document.getElementById("serviceRequestForm");
 
-            </div>
+            const formNotice =
+                document.getElementById("formNotice");
 
-        </div>
+            if (!serviceRequestForm || !formNotice) return;
 
-    </div>
-</section>
+            serviceRequestForm.addEventListener("submit", function (event) {
 
-<!-- FOOTER -->
+                event.preventDefault();
 
-<footer>
-    <div class="container">
+                if (!serviceRequestForm.checkValidity()) {
+                    serviceRequestForm.reportValidity();
+                    return;
+                }
 
-        <div class="row g-4">
+                formNotice.textContent =
+                    "This form is currently in demonstration mode. Your service request has not been sent or stored. Please use BEEWEB's confirmed contact channels.";
 
-            <div class="col-lg-4">
+                formNotice.classList.remove("text-secondary");
+                formNotice.classList.add("text-danger");
 
-                <div class="footer-brand mb-3">BEEWEB</div>
+            });
 
-                <p class="small pe-lg-5">
-                    Consultancy and service support focused on clear
-                    communication, practical guidance and people-first service.
-                </p>
-
-            </div>
-
-            <div class="col-6 col-lg-2">
-
-                <h5>Explore</h5>
-
-                <a href="index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="services.html">Services</a>
-                <a href="why-choose-us.html">Why Choose Us</a>
-                <a href="insights.html">Insights</a>
-
-            </div>
-
-            <div class="col-6 col-lg-2">
-
-                <h5>Contact</h5>
-
-                <a href="contact.html">Contact Us</a>
-                <a href="request-service.html">Request a Service</a>
-
-            </div>
-
-            <div class="col-lg-4">
-
-                <h5>Our Approach</h5>
-
-                <p class="small">
-                    We aim to make seeking professional support
-                    clearer, more approachable and easier to navigate.
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
-
-            <span>
-                © <span id="year"></span>
-                BEEWEB Consultancy and Service Providers.
-                All rights reserved.
-            </span>
-
-            <span>Privacy notice to be added before launch.</span>
-
-        </div>
-
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-    // Front-end demonstration only.
-    // Connect this form to Django or an approved form service before launch.
-
-    document.getElementById("serviceRequestForm").addEventListener(
-        "submit",
-        function(event) {
-
-            event.preventDefault();
-
-            document.getElementById("formNotice").textContent =
-                "Thank you. Your service request has been completed in this demonstration. The form is not yet connected to message delivery.";
-
-        }
-    );
-
-</script>
+        });
+    </script>
 
 </body>
 </html>
+```
