@@ -1,16 +1,23 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact Us | BEEWEB Consultancy</title>
-    <meta name="description" content="Contact BEEWEB Consultancy and Service Providers for professional support and service enquiries.">
+    <title>Contact Us | BEEWEB Consultancy and Service Providers</title>
+
+    <meta name="description" content="Contact BEEWEB Consultancy and Service Providers for professional support, business consultancy and service enquiries in Kenya.">
+
+    <meta name="theme-color" content="#173f35">
+
+    <link rel="icon" href="images/logo.webp" type="image/webp">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
         :root {
@@ -32,7 +39,7 @@
             line-height: 1.7;
         }
 
-        h1, h2, h3, h4 {
+        h1, h2, h3, h4, h5 {
             font-family: 'Manrope', sans-serif;
             letter-spacing: -0.03em;
         }
@@ -50,45 +57,7 @@
             font-size: 13px;
         }
 
-        /* NAVIGATION */
-
-        .navbar {
-            background: var(--paper);
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .navbar-brand {
-            color: var(--forest);
-            font-family: 'Manrope', sans-serif;
-            font-weight: 800;
-            font-size: 19px;
-        }
-
-        .navbar-brand img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
-
-        .brand-subtitle {
-            display: block;
-            font-size: 9px;
-            letter-spacing: 2px;
-            color: var(--muted);
-        }
-
-        .nav-link {
-            color: #46534e;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 10px 13px !important;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--copper);
-        }
+        /* BUTTONS */
 
         .btn-copper {
             background: var(--copper);
@@ -129,6 +98,7 @@
             box-shadow:
                 0 0 0 45px rgba(255,255,255,.025),
                 0 0 0 90px rgba(255,255,255,.02);
+            pointer-events: none;
         }
 
         .eyebrow {
@@ -144,6 +114,7 @@
             font-weight: 800;
             line-height: 1.12;
             margin: 20px 0;
+            max-width: 850px;
         }
 
         .page-hero p {
@@ -184,6 +155,7 @@
         .contact-card {
             background: white;
             border: 1px solid var(--border);
+            border-radius: 5px;
             padding: 35px;
             box-shadow: 0 15px 45px rgba(27,44,37,.05);
         }
@@ -206,6 +178,7 @@
             border-radius: 3px;
             padding: 13px;
             font-size: 14px;
+            background-color: white;
         }
 
         .form-control:focus,
@@ -216,6 +189,21 @@
 
         textarea.form-control {
             min-height: 145px;
+            resize: vertical;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--forest);
+            border-color: var(--forest);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(23,63,53,.08);
+        }
+
+        #formNotice {
+            line-height: 1.6;
         }
 
         /* CONTACT DETAILS */
@@ -269,7 +257,18 @@
             margin: 0;
         }
 
-        /* IMAGE SECTION */
+        .contact-note {
+            background: var(--deep);
+            color: white;
+            padding: 25px;
+            margin-top: 24px;
+        }
+
+        .contact-note p {
+            color: rgba(255,255,255,.7);
+        }
+
+        /* CONVERSATION SECTION */
 
         .conversation-section {
             background: #f1f3ee;
@@ -302,53 +301,19 @@
             font-weight: 800;
         }
 
-        /* FOOTER */
+        /* RESPONSIVE */
 
-        footer {
-            background: var(--deep);
-            color: rgba(255,255,255,.7);
-            padding: 60px 0 25px;
-        }
-
-        footer h5 {
-            color: white;
-            font-weight: 800;
-            font-size: 16px;
-            margin-bottom: 18px;
-        }
-
-        footer a {
-            display: block;
-            color: rgba(255,255,255,.7);
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        footer a:hover {
-            color: #e6a187;
-        }
-
-        .footer-brand {
-            color: white;
-            font-size: 22px;
-            font-weight: 800;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,.13);
-            padding-top: 20px;
-            margin-top: 40px;
-            font-size: 12px;
-            color: rgba(255,255,255,.5);
-        }
-
-        @media(max-width: 991px) {
+        @media (max-width: 991px) {
             .conversation-content {
-                padding: 35px;
+                padding: 40px;
+            }
+
+            .conversation-image {
+                min-height: 350px;
             }
         }
 
-        @media(max-width: 575px) {
+        @media (max-width: 575px) {
             .contact-card,
             .contact-details {
                 padding: 25px;
@@ -357,328 +322,407 @@
             .page-hero {
                 padding: 65px 0;
             }
+
+            .conversation-content {
+                padding: 35px 25px;
+            }
+
+            .conversation-image {
+                min-height: 280px;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
+    <!-- TOP BAR -->
 
-<div class="topbar">
-    <div class="container d-flex justify-content-between flex-wrap gap-2">
-        <span>Professional support. Practical solutions.</span>
-        <span>Serving individuals, families and businesses in Kenya</span>
-    </div>
-</div>
-
-<!-- NAVIGATION -->
-
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.webp" alt="BEEWEB Consultancy Logo">
-            <span>
-                BEEWEB
-                <span class="brand-subtitle">CONSULTANCY & SERVICE PROVIDERS</span>
-            </span>
-        </a>
-
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="about.html">About Us</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="services.html">Services</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="why-choose-us.html">Why Choose Us</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="insights.html">Insights</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link active" href="contact.html">Contact</a>
-                </li>
-
-                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                    <a href="#enquiry" class="btn btn-copper">
-                        Request a Service
-                    </a>
-                </li>
-
-            </ul>
+    <div class="topbar">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span>Professional support. Practical solutions.</span>
+            <span>Serving individuals, families and businesses in Kenya</span>
         </div>
     </div>
-</nav>
 
-<!-- HERO -->
+    <!-- SHARED NAVBAR -->
 
-<header class="page-hero">
-    <div class="container position-relative" style="z-index:1">
+    <div id="navbar-placeholder"></div>
 
-        <div class="eyebrow">Contact BEEWEB</div>
+    <!-- HERO -->
 
-        <h1>Let's talk about the support you need.</h1>
+    <header class="page-hero">
+        <div class="container position-relative" style="z-index:1">
 
-        <p>
-            Whether you have a question, need guidance or would like
-            to make an enquiry, start a conversation with our team.
-        </p>
+            <div class="eyebrow">Contact BEEWEB</div>
 
-    </div>
-</header>
+            <h1>Let's talk about the support you need.</h1>
 
-<!-- CONTACT SECTION -->
-
-<section class="section-padding" id="enquiry">
-    <div class="container">
-
-        <div class="row g-5">
-
-            <!-- FORM -->
-
-            <div class="col-lg-7">
-
-                <div class="section-label">Send an enquiry</div>
-
-                <h2 class="section-heading mb-3">
-                    How can we assist you?
-                </h2>
-
-                <p class="section-description mb-4">
-                    Share a few details about your enquiry. Our team
-                    can then understand what kind of support you are
-                    looking for.
-                </p>
-
-                <div class="contact-card">
-
-                    <h3 class="mb-2">Request a service or ask a question</h3>
-
-                    <p class="text-secondary small mb-4">
-                        Fields marked with * are required.
-                    </p>
-
-                    <form id="contactForm">
-
-                        <div class="row g-3">
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="name">
-                                    Full Name *
-                                </label>
-                                <input type="text" class="form-control"
-                                       id="name" name="name"
-                                       placeholder="Your full name" required>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="phone">
-                                    Phone Number *
-                                </label>
-                                <input type="tel" class="form-control"
-                                       id="phone" name="phone"
-                                       placeholder="+254 7XX XXX XXX" required>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="email">
-                                    Email Address
-                                </label>
-                                <input type="email" class="form-control"
-                                       id="email" name="email"
-                                       placeholder="you@example.com">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="service">
-                                    Area of Enquiry *
-                                </label>
-
-                                <select class="form-select" id="service"
-                                        name="service" required>
-                                    <option value="" selected disabled>
-                                        Select a service
-                                    </option>
-                                    <option>Insurance Guidance</option>
-                                    <option>Accident Compensation Support</option>
-                                    <option>Mediation Support</option>
-                                    <option>Legal Process Support</option>
-                                    <option>Business Consultancy</option>
-                                    <option>General Enquiry</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12">
-                                <label class="form-label" for="message">
-                                    Your Message *
-                                </label>
-
-                                <textarea class="form-control"
-                                          id="message" name="message"
-                                          placeholder="Tell us briefly how we can help..."
-                                          required></textarea>
-                            </div>
-
-                            <div class="col-12">
-                                <div class="form-check">
-                                    <input class="form-check-input"
-                                           type="checkbox" id="consent" required>
-
-                                    <label class="form-check-label small text-secondary"
-                                           for="consent">
-                                        I agree that BEEWEB may use my details
-                                        to respond to this enquiry.
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="col-12 pt-2">
-                                <button type="submit" class="btn btn-copper">
-                                    Submit Enquiry →
-                                </button>
-
-                                <p class="small text-secondary mt-3 mb-0"
-                                   id="formNotice" aria-live="polite">
-                                    This form needs to be connected to an email
-                                    service or backend before it can deliver enquiries.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </form>
-
-                </div>
-            </div>
-
-            <!-- CONTACT DETAILS -->
-
-            <div class="col-lg-5">
-
-                <div class="contact-details">
-
-                    <div class="section-label">Get in touch</div>
-
-                    <h3 class="mb-3">
-                        We'd be glad to hear from you.
-                    </h3>
-
-                    <p class="text-secondary">
-                        Choose the contact channel that works best for you.
-                    </p>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">P</div>
-                        <div>
-                            <strong>Call Us</strong>
-                            <p>Business phone number to be confirmed</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">@</div>
-                        <div>
-                            <strong>Email Us</strong>
-                            <p>Business email to be confirmed</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">W</div>
-                        <div>
-                            <strong>WhatsApp</strong>
-                            <p>WhatsApp contact to be confirmed</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">L</div>
-                        <div>
-                            <strong>Our Location</strong>
-                            <p>Business address to be confirmed</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="p-4 mt-4" style="background:var(--deep);color:white;">
-                    <h5 class="fw-bold">Not sure where to start?</h5>
-
-                    <p class="small mb-0" style="color:rgba(255,255,255,.7)">
-                        Send us a brief description of your situation.
-                        We can help identify the appropriate next step
-                        or explain whether your enquiry falls within
-                        our services.
-                    </p>
-                </div>
-
-            </div>
+            <p>
+                Whether you have a question, need guidance or would like
+                to make an enquiry, start a conversation with our team.
+            </p>
 
         </div>
+    </header>
 
-    </div>
-</section>
+    <!-- CONTACT SECTION -->
 
-<!-- CONVERSATION SECTION -->
+    <section class="section-padding" id="enquiry">
+        <div class="container">
 
-<section class="conversation-section">
-    <div class="container-fluid px-0">
+            <div class="row g-5">
 
-        <div class="row g-0 align-items-stretch">
+                <!-- FORM -->
 
-            <div class="col-lg-6">
-                <img
-                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
-                    class="conversation-image"
-                    alt="African professionals working together in a business discussion">
-            </div>
+                <div class="col-lg-7">
 
-            <div class="col-lg-6 d-flex align-items-center">
+                    <div class="section-label">Send an enquiry</div>
 
-                <div class="conversation-content">
-
-                    <div class="section-label">
-                        A conversation that moves things forward
-                    </div>
-
-                    <h2 class="section-heading mb-4">
-                        Let's understand what matters to you.
+                    <h2 class="section-heading mb-3">
+                        How can we assist you?
                     </h2>
 
-                    <p>
-                        Every enquiry is different. We believe in
-                        listening carefully, communicating clearly
-                        and discussing practical next steps based on
-                        the support you are looking for.
+                    <p class="section-description mb-4">
+                        Share a few details about your enquiry. Our team
+                        can then understand what kind of support you are
+                        looking for.
                     </p>
 
-                    <p class="mb-4">
-                        If you are contacting us on behalf of a business
-                        or organisation, include its name and the best
-                        person to reach in your message.
+                    <div class="contact-card">
+
+                        <h3 class="mb-2">Request a service or ask a question</h3>
+
+                        <p class="text-secondary small mb-4">
+                            Fields marked with * are required.
+                        </p>
+
+                        <form id="contactForm">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="name">
+                                        Full Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="name"
+                                        name="name"
+                                        placeholder="Your full name"
+                                        autocomplete="name"
+                                        required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="phone">
+                                        Phone Number *
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        class="form-control"
+                                        id="phone"
+                                        name="phone"
+                                        placeholder="+254 7XX XXX XXX"
+                                        autocomplete="tel"
+                                        required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="email">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        id="email"
+                                        name="email"
+                                        placeholder="you@example.com"
+                                        autocomplete="email">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="service">
+                                        Area of Enquiry *
+                                    </label>
+
+                                    <select
+                                        class="form-select"
+                                        id="service"
+                                        name="service"
+                                        required>
+
+                                        <option value="" selected disabled>
+                                            Select a service
+                                        </option>
+
+                                        <option value="Insurance Guidance">
+                                            Insurance Guidance
+                                        </option>
+
+                                        <option value="Accident Compensation Support">
+                                            Accident Compensation Support
+                                        </option>
+
+                                        <option value="Mediation Support">
+                                            Mediation Support
+                                        </option>
+
+                                        <option value="Legal Process Support">
+                                            Legal Process Support
+                                        </option>
+
+                                        <option value="Business Consultancy">
+                                            Business Consultancy
+                                        </option>
+
+                                        <option value="General Enquiry">
+                                            General Enquiry
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label" for="message">
+                                        Your Message *
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="message"
+                                        name="message"
+                                        placeholder="Tell us briefly how we can help..."
+                                        required></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+
+                                        <input
+                                            class="form-check-input"
+                                            type="checkbox"
+                                            id="consent"
+                                            name="consent"
+                                            value="yes"
+                                            required>
+
+                                        <label
+                                            class="form-check-label small text-secondary"
+                                            for="consent">
+
+                                            I agree that BEEWEB may use my
+                                            details to respond to this enquiry.
+
+                                        </label>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-12 pt-2">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-copper">
+
+                                        Submit Enquiry →
+
+                                    </button>
+
+                                    <p
+                                        class="small text-secondary mt-3 mb-0"
+                                        id="formNotice"
+                                        aria-live="polite">
+
+                                        This form is not yet connected to
+                                        an email service or backend.
+                                        Your enquiry will not be delivered
+                                        until message handling is configured.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- CONTACT DETAILS -->
+
+                <div class="col-lg-5">
+
+                    <div class="contact-details">
+
+                        <div class="section-label">Get in touch</div>
+
+                        <h3 class="mb-3">
+                            We'd be glad to hear from you.
+                        </h3>
+
+                        <p class="text-secondary">
+                            Choose the contact channel that works best for you.
+                        </p>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">P</div>
+
+                            <div>
+                                <strong>Call Us</strong>
+                                <p>Business phone number to be confirmed</p>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">@</div>
+
+                            <div>
+                                <strong>Email Us</strong>
+                                <p>Business email to be confirmed</p>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">W</div>
+
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p>WhatsApp contact to be confirmed</p>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">L</div>
+
+                            <div>
+                                <strong>Our Location</strong>
+                                <p>Business address to be confirmed</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-note">
+
+                        <h5 class="fw-bold">Not sure where to start?</h5>
+
+                        <p class="small mb-0">
+                            Send us a brief description of your situation.
+                            We can help identify the appropriate next step
+                            or explain whether your enquiry falls within
+                            our services.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONVERSATION SECTION -->
+
+    <section class="conversation-section">
+
+        <div class="container-fluid px-0">
+
+            <div class="row g-0 align-items-stretch">
+
+                <div class="col-lg-6">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
+                        class="conversation-image"
+                        alt="Professionals working together during a business discussion"
+                        loading="lazy">
+
+                </div>
+
+                <div class="col-lg-6 d-flex align-items-center">
+
+                    <div class="conversation-content">
+
+                        <div class="section-label">
+                            A conversation that moves things forward
+                        </div>
+
+                        <h2 class="section-heading mb-4">
+                            Let's understand what matters to you.
+                        </h2>
+
+                        <p>
+                            Every enquiry is different. We believe in
+                            listening carefully, communicating clearly
+                            and discussing practical next steps based on
+                            the support you are looking for.
+                        </p>
+
+                        <p class="mb-4">
+                            If you are contacting us on behalf of a business
+                            or organisation, include its name and the best
+                            person to reach in your message.
+                        </p>
+
+                        <a href="#enquiry" class="btn btn-copper">
+                            Make an Enquiry →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="section-label">Start a conversation</div>
+
+                    <h2 class="mb-2">
+                        A practical next step begins with a conversation.
+                    </h2>
+
+                    <p class="text-secondary mb-0">
+                        Tell us what you are looking for and we'll take it from there.
                     </p>
 
-                    <a href="#enquiry" class="btn btn-copper">
-                        Make an Enquiry →
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <a href="request-service.html#request" class="btn btn-copper">
+                        Request a Service →
                     </a>
 
                 </div>
@@ -687,107 +731,58 @@
 
         </div>
 
-    </div>
-</section>
+    </section>
 
-<!-- CTA -->
+    <!-- SHARED FOOTER -->
 
-<section class="cta-section">
-    <div class="container">
+    <div id="footer-placeholder"></div>
 
-        <div class="row align-items-center g-4">
+    <!-- SHARED WHATSAPP BUTTON -->
 
-            <div class="col-lg-8">
-                <div class="section-label">Start a conversation</div>
+    <div id="whatsapp-placeholder"></div>
 
-                <h2 class="mb-2">
-                    A practical next step begins with a conversation.
-                </h2>
+    <!-- SCRIPTS -->
 
-                <p class="text-secondary mb-0">
-                    Tell us what you are looking for and we'll take it from there.
-                </p>
-            </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-            <div class="col-lg-4 text-lg-end">
-                <a href="#enquiry" class="btn btn-copper">
-                    Request a Service →
-                </a>
-            </div>
+    <script src="js/components.js"></script>
 
-        </div>
+    <script>
+        /*
+         * Front-end demonstration only.
+         *
+         * This form does not currently send or store enquiries.
+         * Connect it to the production backend or an approved
+         * form-handling service before launch.
+         */
 
-    </div>
-</section>
+        document.addEventListener("DOMContentLoaded", function () {
 
-<!-- FOOTER -->
+            const contactForm = document.getElementById("contactForm");
+            const formNotice = document.getElementById("formNotice");
 
-<footer>
-    <div class="container">
+            if (!contactForm || !formNotice) return;
 
-        <div class="row g-4">
+            contactForm.addEventListener("submit", function (event) {
 
-            <div class="col-lg-4">
-                <div class="footer-brand mb-3">BEEWEB</div>
+                event.preventDefault();
 
-                <p class="small pe-lg-5">
-                    Consultancy and service support focused on clear
-                    communication, practical guidance and people-first service.
-                </p>
-            </div>
+                if (!contactForm.checkValidity()) {
+                    contactForm.reportValidity();
+                    return;
+                }
 
-            <div class="col-6 col-lg-2">
-                <h5>Explore</h5>
-                <a href="index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="services.html">Services</a>
-                <a href="why-choose-us.html">Why Choose Us</a>
-                <a href="insights.html">Insights</a>
-            </div>
+                formNotice.textContent =
+                    "The form is currently in demonstration mode. Your enquiry has not been sent. Please contact BEEWEB through its confirmed contact channels.";
 
-            <div class="col-6 col-lg-2">
-                <h5>Contact</h5>
-                <a href="contact.html">Contact Us</a>
-                <a href="#enquiry">Request a Service</a>
-            </div>
+                formNotice.classList.remove("text-secondary");
+                formNotice.classList.add("text-danger");
 
-            <div class="col-lg-4">
-                <h5>Our Approach</h5>
+            });
 
-                <p class="small">
-                    We aim to make seeking professional support
-                    clearer, more approachable and easier to navigate.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
-            <span>
-                © <span id="year"></span> BEEWEB Consultancy and Service Providers.
-                All rights reserved.
-            </span>
-
-            <span>Privacy notice to be added before launch.</span>
-        </div>
-
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Front-end demonstration only.
-    // Connect this form to Django or an approved form service before launch.
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        document.getElementById("formNotice").textContent =
-            "Thank you for your enquiry. This demonstration form is not yet connected to message delivery.";
-    });
-</script>
+        });
+    </script>
 
 </body>
 </html>
+```
