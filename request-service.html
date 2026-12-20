@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
 
     <meta name="description" content="Submit a service request to BEEWEB Consultancy and Service Providers. Tell us what support you need and how we can contact you.">
 
-    <meta name="theme-color" content="#173f35">
+    <meta name="theme-color" content="#102653">
 
     <link rel="icon" href="images/logo.webp" type="image/webp">
 
@@ -21,15 +20,29 @@
 
     <style>
         :root {
-            --forest: #173f35;
-            --deep: #102f28;
-            --copper: #bd6847;
-            --copper-dark: #9f5034;
-            --ivory: #f5f0e6;
-            --paper: #fcfbf8;
-            --ink: #202a27;
-            --muted: #68736e;
-            --border: #e7e5dd;
+            --navy: #102653;
+            --navy-dark: #091A38;
+            --navy-light: #1B3B70;
+            --gold: #D4A51E;
+            --gold-hover: #B88B12;
+            --gold-light: #E6C66A;
+            --white: #FFFFFF;
+            --light-bg: #F4F6FA;
+            --ink: #202A38;
+            --muted: #657184;
+            --border: #E2E7EF;
+
+            /* Compatibility with existing shared CSS */
+            --forest: var(--navy);
+            --deep: var(--navy-dark);
+            --copper: var(--gold);
+            --copper-dark: var(--gold-hover);
+            --copper-hover: var(--gold-hover);
+            --ivory: var(--light-bg);
+            --paper: var(--white);
+            --green: var(--navy);
+            --deep-green: var(--navy-dark);
+            --line: var(--border);
         }
 
         * {
@@ -64,9 +77,9 @@
         /* BUTTONS */
 
         .btn-copper {
-            background: var(--copper);
-            color: white;
-            border: 1px solid var(--copper);
+            background: var(--gold);
+            color: var(--navy-dark);
+            border: 1px solid var(--gold);
             border-radius: 4px;
             padding: 12px 22px;
             font-weight: 700;
@@ -74,21 +87,26 @@
         }
 
         .btn-copper:hover {
-            background: var(--copper-dark);
-            border-color: var(--copper-dark);
-            color: white;
+            background: var(--gold-hover);
+            border-color: var(--gold-hover);
+            color: var(--white);
             transform: translateY(-2px);
         }
 
         .btn-copper:focus-visible {
-            outline: 3px solid rgba(189,104,71,.35);
+            outline: 3px solid rgba(212,165,30,.35);
             outline-offset: 3px;
         }
 
         /* HERO */
 
         .page-hero {
-            background: var(--forest);
+            background: linear-gradient(
+                120deg,
+                var(--navy-dark),
+                var(--navy),
+                var(--navy-light)
+            );
             color: white;
             padding: 85px 0;
             position: relative;
@@ -111,7 +129,7 @@
         }
 
         .eyebrow {
-            color: #e6a187;
+            color: var(--gold-light);
             text-transform: uppercase;
             letter-spacing: 3px;
             font-size: 12px;
@@ -139,7 +157,7 @@
         }
 
         .section-label {
-            color: var(--copper-dark);
+            color: var(--gold-hover);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
@@ -148,7 +166,7 @@
         }
 
         .section-heading {
-            color: var(--forest);
+            color: var(--navy);
             font-size: clamp(30px, 4vw, 43px);
             font-weight: 800;
             line-height: 1.2;
@@ -166,11 +184,11 @@
             border: 1px solid var(--border);
             border-radius: 5px;
             padding: 40px;
-            box-shadow: 0 15px 45px rgba(27,44,37,.05);
+            box-shadow: 0 15px 45px rgba(16,38,83,.06);
         }
 
         .form-section-title {
-            color: var(--forest);
+            color: var(--navy);
             font-size: 19px;
             font-weight: 800;
             padding-bottom: 13px;
@@ -179,7 +197,7 @@
         }
 
         .form-label {
-            color: #34443d;
+            color: #344052;
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 7px;
@@ -187,7 +205,7 @@
 
         .form-control,
         .form-select {
-            border: 1px solid #dcded7;
+            border: 1px solid #D9DFE9;
             border-radius: 3px;
             padding: 13px;
             font-size: 14px;
@@ -196,8 +214,8 @@
 
         .form-control:focus,
         .form-select:focus {
-            border-color: var(--forest);
-            box-shadow: 0 0 0 3px rgba(23,63,53,.08);
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(16,38,83,.09);
         }
 
         textarea.form-control {
@@ -211,13 +229,13 @@
         }
 
         .form-check-input:checked {
-            background-color: var(--forest);
-            border-color: var(--forest);
+            background-color: var(--navy);
+            border-color: var(--navy);
         }
 
         .form-check-input:focus {
-            border-color: var(--forest);
-            box-shadow: 0 0 0 3px rgba(23,63,53,.08);
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(16,38,83,.09);
         }
 
         #formNotice {
@@ -227,12 +245,13 @@
         /* SIDE INFORMATION */
 
         .side-panel {
-            background: var(--ivory);
+            background: var(--light-bg);
             padding: 32px;
+            border: 1px solid var(--border);
         }
 
         .side-panel h3 {
-            color: var(--forest);
+            color: var(--navy);
             font-size: 22px;
             font-weight: 800;
         }
@@ -250,7 +269,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: var(--forest);
+            background: var(--navy);
             color: white;
             border-radius: 50%;
             font-weight: 700;
@@ -258,7 +277,7 @@
         }
 
         .step-item h5 {
-            color: var(--forest);
+            color: var(--navy);
             font-size: 15px;
             font-weight: 800;
             margin-bottom: 5px;
@@ -271,10 +290,11 @@
         }
 
         .notice-panel {
-            background: var(--deep);
+            background: var(--navy-dark);
             color: white;
             padding: 28px;
             margin-top: 25px;
+            border-left: 4px solid var(--gold);
         }
 
         .notice-panel h4 {
@@ -288,15 +308,22 @@
             margin: 0;
         }
 
+        .notice-panel .btn-outline-light:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy-dark);
+        }
+
         /* CTA */
 
         .cta-section {
-            background: var(--ivory);
+            background: var(--light-bg);
             padding: 70px 0;
+            border-top: 1px solid var(--border);
         }
 
         .cta-section h2 {
-            color: var(--forest);
+            color: var(--navy);
             font-weight: 800;
         }
 
@@ -949,4 +976,3 @@
 
 </body>
 </html>
-```
