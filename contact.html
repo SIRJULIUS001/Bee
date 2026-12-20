@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
 
     <meta name="description" content="Contact BEEWEB Consultancy and Service Providers for professional support, business consultancy and service enquiries in Kenya.">
 
-    <meta name="theme-color" content="#173f35">
+    <meta name="theme-color" content="#102653">
 
     <link rel="icon" href="images/logo.webp" type="image/webp">
 
@@ -21,20 +20,33 @@
 
     <style>
         :root {
-    --navy: #102653;
-    --navy-dark: #091A38;
-    --navy-light: #1B3B70;
+            --navy: #102653;
+            --navy-dark: #091A38;
+            --navy-light: #1B3B70;
 
-    --gold: #D4A51E;
-    --gold-hover: #B88B12;
+            --gold: #D4A51E;
+            --gold-hover: #B88B12;
+            --gold-light: #E6C66A;
 
-    --white: #FFFFFF;
-    --light-bg: #F4F6FA;
+            --white: #FFFFFF;
+            --light-bg: #F4F6FA;
 
-    --ink: #202A38;
-    --muted: #657184;
-    --border: #E2E7EF;
-}
+            --ink: #202A38;
+            --muted: #657184;
+            --border: #E2E7EF;
+
+            /* Compatibility variables */
+            --forest: var(--navy);
+            --deep: var(--navy-dark);
+            --copper: var(--gold);
+            --copper-dark: var(--gold-hover);
+            --ivory: var(--light-bg);
+            --paper: var(--white);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -55,7 +67,7 @@
         /* TOP BAR */
 
         .topbar {
-            background: var(--deep);
+            background: var(--navy-dark);
             color: rgba(255,255,255,.8);
             padding: 8px 0;
             font-size: 13px;
@@ -64,9 +76,9 @@
         /* BUTTONS */
 
         .btn-copper {
-            background: var(--copper);
-            color: white;
-            border: 1px solid var(--copper);
+            background: var(--gold);
+            color: var(--navy-dark);
+            border: 1px solid var(--gold);
             border-radius: 4px;
             padding: 12px 22px;
             font-weight: 700;
@@ -74,16 +86,16 @@
         }
 
         .btn-copper:hover {
-            background: var(--copper-dark);
-            border-color: var(--copper-dark);
-            color: white;
+            background: var(--gold-hover);
+            border-color: var(--gold-hover);
+            color: var(--navy-dark);
             transform: translateY(-2px);
         }
 
         /* PAGE HERO */
 
         .page-hero {
-            background: var(--forest);
+            background: var(--navy);
             color: white;
             padding: 95px 0;
             position: relative;
@@ -106,7 +118,7 @@
         }
 
         .eyebrow {
-            color: #e6a187;
+            color: var(--gold-light);
             text-transform: uppercase;
             letter-spacing: 3px;
             font-size: 12px;
@@ -134,7 +146,7 @@
         }
 
         .section-label {
-            color: var(--copper-dark);
+            color: var(--gold-hover);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
@@ -143,7 +155,7 @@
         }
 
         .section-heading {
-            color: var(--forest);
+            color: var(--navy);
             font-size: clamp(30px, 4vw, 45px);
             font-weight: 800;
             line-height: 1.2;
@@ -161,24 +173,24 @@
             border: 1px solid var(--border);
             border-radius: 5px;
             padding: 35px;
-            box-shadow: 0 15px 45px rgba(27,44,37,.05);
+            box-shadow: 0 15px 45px rgba(9,26,56,.05);
         }
 
         .contact-card h3 {
-            color: var(--forest);
+            color: var(--navy);
             font-weight: 800;
             font-size: 23px;
         }
 
         .form-label {
-            color: #34443d;
+            color: var(--ink);
             font-weight: 700;
             font-size: 14px;
         }
 
         .form-control,
         .form-select {
-            border: 1px solid #dcded7;
+            border: 1px solid var(--border);
             border-radius: 3px;
             padding: 13px;
             font-size: 14px;
@@ -187,8 +199,8 @@
 
         .form-control:focus,
         .form-select:focus {
-            border-color: var(--forest);
-            box-shadow: 0 0 0 3px rgba(23,63,53,.08);
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(16,38,83,.09);
         }
 
         textarea.form-control {
@@ -197,13 +209,13 @@
         }
 
         .form-check-input:checked {
-            background-color: var(--forest);
-            border-color: var(--forest);
+            background-color: var(--navy);
+            border-color: var(--navy);
         }
 
         .form-check-input:focus {
-            border-color: var(--forest);
-            box-shadow: 0 0 0 3px rgba(23,63,53,.08);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,165,30,.15);
         }
 
         #formNotice {
@@ -213,13 +225,13 @@
         /* CONTACT DETAILS */
 
         .contact-details {
-            background: var(--ivory);
+            background: var(--light-bg);
             padding: 35px;
             height: 100%;
         }
 
         .contact-details h3 {
-            color: var(--forest);
+            color: var(--navy);
             font-weight: 800;
             font-size: 24px;
         }
@@ -228,7 +240,7 @@
             display: flex;
             gap: 15px;
             padding: 20px 0;
-            border-bottom: 1px solid rgba(23,63,53,.12);
+            border-bottom: 1px solid rgba(16,38,83,.12);
         }
 
         .contact-item:last-child {
@@ -242,15 +254,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(23,63,53,.09);
-            color: var(--forest);
+            background: rgba(16,38,83,.09);
+            color: var(--navy);
             border-radius: 50%;
             font-weight: 800;
         }
 
         .contact-item strong {
             display: block;
-            color: var(--forest);
+            color: var(--navy);
             font-size: 14px;
             margin-bottom: 3px;
         }
@@ -262,20 +274,21 @@
         }
 
         .contact-note {
-            background: var(--deep);
+            background: var(--navy-dark);
             color: white;
             padding: 25px;
             margin-top: 24px;
+            border-left: 4px solid var(--gold);
         }
 
         .contact-note p {
-            color: rgba(255,255,255,.7);
+            color: rgba(255,255,255,.75);
         }
 
         /* CONVERSATION SECTION */
 
         .conversation-section {
-            background: #f1f3ee;
+            background: var(--light-bg);
         }
 
         .conversation-image {
@@ -296,12 +309,12 @@
         /* CTA */
 
         .cta-section {
-            background: var(--ivory);
+            background: var(--light-bg);
             padding: 70px 0;
         }
 
         .cta-section h2 {
-            color: var(--forest);
+            color: var(--navy);
             font-weight: 800;
         }
 
@@ -780,4 +793,3 @@
 
 </body>
 </html>
-```
