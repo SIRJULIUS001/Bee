@@ -1,4 +1,4 @@
-
+```css
 :root {
     --navy: #102653;
     --navy-dark: #091A38;
@@ -20,19 +20,19 @@
 ===================================== */
 
 .btn-brand {
-    background: var(--copper);
-    border: 1px solid var(--copper);
+    background: var(--gold);
+    border: 1px solid var(--gold);
     border-radius: 4px;
-    color: #fff;
+    color: var(--navy-dark);
     font-weight: 700;
     padding: 13px 23px;
     transition: .2s;
 }
 
 .btn-brand:hover {
-    background: var(--copper-dark);
-    border-color: var(--copper-dark);
-    color: #fff;
+    background: var(--gold-hover);
+    border-color: var(--gold-hover);
+    color: var(--navy-dark);
     transform: translateY(-2px);
 }
 
@@ -41,14 +41,14 @@
 ===================================== */
 
 .navbar {
-    background: rgba(252, 251, 248, .97);
-    border-bottom: 1px solid #e9ece7;
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid var(--border);
     padding: 12px 0;
     z-index: 1030;
 }
 
 .navbar.scrolled {
-    box-shadow: 0 8px 28px #102f2812;
+    box-shadow: 0 8px 28px rgba(9, 26, 56, .08);
 }
 
 .brand {
@@ -67,7 +67,7 @@
 
 .brand strong {
     display: block;
-    color: var(--green);
+    color: var(--navy);
     font: 800 1rem Manrope, sans-serif;
 }
 
@@ -80,18 +80,18 @@
 }
 
 .nav-link {
-    color: #35443e !important;
+    color: var(--ink) !important;
     font-weight: 600;
     font-size: .9rem;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: var(--copper-dark) !important;
+    color: var(--gold-hover) !important;
 }
 
 .navbar-toggler {
-    border-color: var(--line);
+    border-color: var(--border);
     box-shadow: none !important;
 }
 
@@ -101,7 +101,7 @@
 
 footer,
 .footer {
-    background: #0c241f;
+    background: var(--navy-dark);
     color: rgba(255,255,255,.72);
     padding: 65px 0 25px;
 }
@@ -109,14 +109,14 @@ footer,
 footer h5,
 .footer h5,
 .footer h4 {
-    color: white;
+    color: var(--white);
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 20px;
 }
 
 .footer-brand {
-    color: white;
+    color: var(--white);
     font-family: 'Manrope', sans-serif;
     font-size: 1.3rem;
     font-weight: 800;
@@ -142,7 +142,7 @@ footer a,
 
 footer a:hover,
 .footer a:hover {
-    color: #e7b49d;
+    color: var(--gold);
     transform: translateX(3px);
 }
 
@@ -193,7 +193,7 @@ footer a:hover,
     right: 75px;
     top: 50%;
     transform: translateY(-50%);
-    background: var(--deep);
+    background: var(--navy-dark);
     color: white;
     padding: 8px 13px;
     border-radius: 4px;
@@ -246,3 +246,4 @@ footer a:hover,
     }
 
 }
+```
