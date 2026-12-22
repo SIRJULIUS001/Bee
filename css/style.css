@@ -16,6 +16,19 @@
 }
 
 /* =====================================
+   GLOBAL SETTINGS
+===================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* =====================================
    SHARED BRAND BUTTON
 ===================================== */
 
@@ -40,16 +53,37 @@
    SHARED NAVBAR
 ===================================== */
 
-.navbar {
-    background: rgba(255, 255, 255, .97);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-    z-index: 1030;
+/* Keep the navigation visible during scrolling */
+
+#navbar-placeholder {
+    position: relative;
+    z-index: 1050;
 }
 
-.navbar.scrolled {
-    box-shadow: 0 8px 28px rgba(9, 26, 56, .08);
+#navbar-placeholder .navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1050;
+
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid var(--border);
+
+    padding: 12px 0;
+
+    transition:
+        box-shadow .25s ease,
+        background .25s ease;
 }
+
+/* Shadow when navbar has the scrolled class */
+
+#navbar-placeholder .navbar.scrolled {
+    background: rgba(255, 255, 255, .99);
+    box-shadow: 0 8px 28px rgba(9, 26, 56, .10);
+}
+
+/* BRAND */
 
 .brand {
     display: flex;
@@ -79,10 +113,13 @@
     text-transform: uppercase;
 }
 
+/* NAVIGATION LINKS */
+
 .nav-link {
     color: var(--ink) !important;
     font-weight: 600;
     font-size: .9rem;
+    transition: color .2s ease;
 }
 
 .nav-link:hover,
@@ -90,9 +127,16 @@
     color: var(--gold-hover) !important;
 }
 
+/* MOBILE TOGGLER */
+
 .navbar-toggler {
     border-color: var(--border);
     box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 165, 30, .15) !important;
 }
 
 /* =====================================
@@ -216,6 +260,10 @@ footer a:hover,
 
 @media (max-width: 991.98px) {
 
+    #navbar-placeholder .navbar {
+        padding: 10px 0;
+    }
+
     .navbar-collapse {
         padding-top: 12px;
     }
@@ -247,3 +295,21 @@ footer a:hover,
 
 }
 
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
+}
