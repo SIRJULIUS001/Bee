@@ -140,6 +140,28 @@ body {
 }
 
 /* =====================================
+   BEEWEB STICKY NAVIGATION
+===================================== */
+
+#navbar {
+    position: sticky !important;
+    top: 0 !important;
+    width: 100%;
+    z-index: 1050;
+    background-color: #FFFFFF;
+    transition: box-shadow 0.25s ease;
+}
+
+#navbar.scrolled {
+    box-shadow: 0 5px 22px rgba(9, 26, 56, 0.14);
+}
+
+/* Prevent anchor links from hiding under navbar */
+html {
+    scroll-padding-top: 90px;
+}
+
+/* =====================================
    SHARED FOOTER
 ===================================== */
 
