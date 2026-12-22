@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sirjulius001.github.io/Bee/sitemap.xml
