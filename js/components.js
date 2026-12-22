@@ -28,10 +28,18 @@ document.addEventListener("DOMContentLoaded", async function () {
         loadComponent("whatsapp-placeholder", "components/whatsapp.html")
     ]);
 
-    // Highlight active navigation link
+    // Configure navbar after loading
     const navbar = document.getElementById("navbar");
 
     if (navbar) {
+
+        // Ensure navbar stays visible while scrolling
+        navbar.style.position = "sticky";
+        navbar.style.top = "0";
+        navbar.style.width = "100%";
+        navbar.style.zIndex = "1050";
+
+        // Highlight active navigation link
         const currentPage =
             window.location.pathname.split("/").pop() || "index.html";
 
